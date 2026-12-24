@@ -52,10 +52,16 @@ const APP_CONFIG = {
   },
 
   // ----------------------------------------------------------------
-  // BASE PATH (for GitHub Pages subdirectory deployment)
-  // Set to '' when site is at root (e.g. custom domain or user pages)
+  // BASE PATH (auto-detected)
+  // '' on localhost, '/portfolio' on GitHub Pages
   // ----------------------------------------------------------------
-  basePath: '/portfolio',
+  basePath: (() => {
+    const h = window.location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1') return '';
+    // Extract first path segment (e.g. '/portfolio')
+    const m = window.location.pathname.match(/^(\/[^/]+)/);
+    return m ? m[1] : '';
+  })(),
 
   // ----------------------------------------------------------------
   // DEFAULT LANGUAGE
