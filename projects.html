@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets – Anis HARMEL | Expert SIG & Géomatique</title>
+  <meta name="description" content="Bibliothèque de projets SIG, géomatique et hydraulique d'Anis HARMEL. QGIS, PostGIS, Web SIG, QField, réseaux d'assainissement.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="nav-logo">AH</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Anis HARMEL</span>
+        <span class="nav-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/"              class="nav-link"        data-page="home"     data-i18n="nav.home">Accueil</a>
+      <a href="/about.html"    class="nav-link"        data-page="about"    data-i18n="nav.about">À propos</a>
+      <a href="/projects.html" class="nav-link active" data-page="projects" data-i18n="nav.projects">Projets</a>
+      <a href="/services.html" class="nav-link"        data-page="services" data-i18n="nav.services">Services</a>
+      <a href="/contact.html"  class="nav-link"        data-page="contact"  data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+      </div>
+      <a href="/contact.html" class="btn btn-primary btn-sm" data-i18n="nav.contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/"              class="nav-link" data-i18n="nav.home">Accueil</a>
+  <a href="/about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+      <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE HEADER
+     ============================================================ -->
+<div class="page-header">
+  <div class="container">
+    <div class="section-eyebrow" style="color: var(--color-accent); justify-content:center;" data-i18n="projects.eyebrow">Portfolio</div>
+    <h1 class="page-header-title" data-i18n="projects.title">Projets réalisés</h1>
+    <p class="page-header-desc" data-i18n="projects.description">
+      Une sélection de projets techniques illustrant mon expertise en SIG, géomatique et infrastructures.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================
+     FILTER BAR
+     ============================================================ -->
+<main>
+  <div class="container" style="padding-top: 2.5rem; padding-bottom: 3rem;">
+
+    <div class="filter-bar">
+      <div class="filter-row">
+        <div class="filter-group filter-search">
+          <label class="filter-label" data-i18n="common.search">Recherche</label>
+          <div class="filter-input-wrap">
+            <i class="fa-solid fa-magnifying-glass filter-input-icon"></i>
+            <input type="text" class="filter-input" id="search-input"
+              data-i18n-attr="placeholder:projects.search_placeholder"
+              placeholder="Rechercher un projet...">
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" data-i18n="projects.filter_category">Catégorie</label>
+          <select class="filter-select" id="category-filter">
+            <option value="all" data-i18n="projects.filter_all">Tous</option>
+            <option value="sig_pro"     data-i18n="projects.categories.sig_pro">SIG Professionnels</option>
+            <option value="onas"        data-i18n="projects.categories.onas">Projets ONAS</option>
+            <option value="freelance"   data-i18n="projects.categories.freelance">Freelance</option>
+            <option value="websig"      data-i18n="projects.categories.websig">Web SIG</option>
+            <option value="qgis"        data-i18n="projects.categories.qgis">QGIS & PyQGIS</option>
+            <option value="cartography" data-i18n="projects.categories.cartography">Cartographie</option>
+            <option value="hydraulic"   data-i18n="projects.categories.hydraulic">Hydraulique</option>
+            <option value="personal"    data-i18n="projects.categories.personal">Personnel</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" data-i18n="projects.filter_tech">Technologie</label>
+          <select class="filter-select" id="tech-filter">
+            <option value="all" data-i18n="projects.filter_all">Tous</option>
+            <option value="QGIS">QGIS</option>
+            <option value="PyQGIS">PyQGIS</option>
+            <option value="Python">Python</option>
+            <option value="PostgreSQL">PostgreSQL</option>
+            <option value="PostGIS">PostGIS</option>
+            <option value="GeoServer">GeoServer</option>
+            <option value="Leaflet">Leaflet</option>
+            <option value="Lizmap">Lizmap</option>
+            <option value="QField">QField</option>
+            <option value="HEC-RAS">HEC-RAS</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" data-i18n="projects.filter_year">Année</label>
+          <select class="filter-select" id="year-filter">
+            <option value="all" data-i18n="projects.filter_all">Tous</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+          </select>
+        </div>
+
+        <div class="filter-group" style="justify-content: flex-end; padding-top: 1.4rem;">
+          <button class="btn btn-secondary btn-sm" id="clear-filters">
+            <i class="fa-solid fa-xmark"></i>
+            <span data-i18n="common.clear">Effacer</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-tags" id="category-tags">
+        <span class="filter-tag active" data-cat="all" data-i18n="projects.filter_all">Tous</span>
+        <span class="filter-tag" data-cat="sig_pro" data-i18n="projects.categories.sig_pro">SIG Professionnels</span>
+        <span class="filter-tag" data-cat="onas" data-i18n="projects.categories.onas">ONAS</span>
+        <span class="filter-tag" data-cat="freelance" data-i18n="projects.categories.freelance">Freelance</span>
+        <span class="filter-tag" data-cat="websig" data-i18n="projects.categories.websig">Web SIG</span>
+        <span class="filter-tag" data-cat="qgis" data-i18n="projects.categories.qgis">QGIS</span>
+        <span class="filter-tag" data-cat="hydraulic" data-i18n="projects.categories.hydraulic">Hydraulique</span>
+      </div>
+    </div>
+
+    <div class="filter-results" id="filter-results">
+      <span data-i18n="common.loading">Chargement...</span>
+    </div>
+
+    <!-- Projects grid -->
+    <div class="projects-grid" id="projects-grid">
+      <!-- Loading skeletons -->
+      <div class="project-card"><div class="project-card-image"><div class="project-card-image-placeholder"><i class="fa-solid fa-map"></i></div></div><div class="project-card-body"><div class="skeleton" style="height:1.2rem;width:70%;margin-bottom:.75rem"></div><div class="skeleton" style="height:.875rem;width:100%;margin-bottom:.5rem"></div><div class="skeleton" style="height:.875rem;width:80%"></div></div></div>
+      <div class="project-card"><div class="project-card-image"><div class="project-card-image-placeholder"><i class="fa-solid fa-globe"></i></div></div><div class="project-card-body"><div class="skeleton" style="height:1.2rem;width:60%;margin-bottom:.75rem"></div><div class="skeleton" style="height:.875rem;width:100%;margin-bottom:.5rem"></div><div class="skeleton" style="height:.875rem;width:75%"></div></div></div>
+      <div class="project-card"><div class="project-card-image"><div class="project-card-image-placeholder"><i class="fa-solid fa-code"></i></div></div><div class="project-card-body"><div class="skeleton" style="height:1.2rem;width:80%;margin-bottom:.75rem"></div><div class="skeleton" style="height:.875rem;width:100%;margin-bottom:.5rem"></div><div class="skeleton" style="height:.875rem;width:65%"></div></div></div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state hidden" id="empty-state">
+      <div class="empty-state-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <h3 class="empty-state-title" data-i18n="common.error">Aucun résultat</h3>
+      <p class="empty-state-desc" data-i18n="projects.no_results">
+        Aucun projet ne correspond à vos critères.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Anis HARMEL</div>
+        <div class="footer-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</div>
+        <p class="footer-desc" data-i18n="footer.desc">Expert SIG & Géomatique.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" id="footer-linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/anis00" class="social-link" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.links_title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="/"              class="footer-link" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="/about.html"    class="footer-link" data-i18n="nav.about">À propos</a></li>
+          <li><a href="/projects.html" class="footer-link" data-i18n="nav.projects">Projets</a></li>
+          <li><a href="/services.html" class="footer-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="/contact.html"  class="footer-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.services_title">Services</div>
+        <ul class="footer-links">
+          <li><a href="/services.html" class="footer-link">GIS Database Design</a></li>
+          <li><a href="/services.html" class="footer-link">QGIS / PyQGIS Dev</a></li>
+          <li><a href="/services.html" class="footer-link">Web GIS Applications</a></li>
+          <li><a href="/services.html" class="footer-link">Network Mapping</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer.contact_title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link" id="footer-email"><i class="fa-solid fa-envelope"></i> Email</a></li>
+          <li class="footer-link" style="cursor:default;"><i class="fa-solid fa-location-dot"></i> <span data-i18n="contact.location_value">Tunis, Tunisie</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="footer-year"></span> Anis HARMEL. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+      <div class="footer-bottom-links"><a href="/admin/" class="footer-bottom-link">Admin</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+let allProjects  = [];
+let filteredProjects = [];
+let currentFilters = { search: '', category: 'all', tech: 'all', year: 'all' };
+
+const catMap = {
+  onas:        ['badge-blue',   i18n.t ? null : 'ONAS'],
+  websig:      ['badge-green',  'Web SIG'],
+  qgis:        ['badge-purple', 'QGIS'],
+  freelance:   ['badge-orange', 'Freelance'],
+  sig_pro:     ['badge-navy',   'SIG Pro'],
+  hydraulic:   ['badge-teal',   'Hydraulique'],
+  cartography: ['badge-gray',   'Cartographie'],
+  personal:    ['badge-gray',   'Personnel'],
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+  utils.initNavbar();
+  utils.initBackToTop();
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  const cfg = window.APP_CONFIG?.site;
+  if (cfg?.linkedin) document.getElementById('footer-linkedin').href = cfg.linkedin;
+  if (cfg?.email)    document.getElementById('footer-email').href = `mailto:${cfg.email}`;
+
+  // Filter event listeners
+  const searchInput   = document.getElementById('search-input');
+  const categoryFilter = document.getElementById('category-filter');
+  const techFilter    = document.getElementById('tech-filter');
+  const yearFilter    = document.getElementById('year-filter');
+  const clearBtn      = document.getElementById('clear-filters');
+
+  let searchTimer;
+  searchInput.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      currentFilters.search = searchInput.value.trim();
+      applyFilters();
+    }, 300);
+  });
+
+  categoryFilter.addEventListener('change', () => {
+    currentFilters.category = categoryFilter.value;
+    syncCategoryTags(categoryFilter.value);
+    applyFilters();
+  });
+
+  techFilter.addEventListener('change', () => {
+    currentFilters.tech = techFilter.value;
+    applyFilters();
+  });
+
+  yearFilter.addEventListener('change', () => {
+    currentFilters.year = yearFilter.value;
+    applyFilters();
+  });
+
+  clearBtn.addEventListener('click', clearFilters);
+
+  // Category tag clicks
+  document.querySelectorAll('.filter-tag[data-cat]').forEach(tag => {
+    tag.addEventListener('click', () => {
+      const cat = tag.dataset.cat;
+      currentFilters.category = cat;
+      categoryFilter.value = cat;
+      syncCategoryTags(cat);
+      applyFilters();
+    });
+  });
+
+  await loadProjects();
+});
+
+async function loadProjects() {
+  const { data, error } = await DB.getProjects();
+  if (error) {
+    document.getElementById('projects-grid').innerHTML = `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation empty-state-icon"></i><p>${i18n.t('common.error')}</p></div>`;
+    return;
+  }
+  allProjects = data || [];
+  applyFilters();
+}
+
+function applyFilters() {
+  const { search, category, tech, year } = currentFilters;
+  const lang = i18n.lang || 'fr';
+
+  filteredProjects = allProjects.filter(p => {
+    if (category !== 'all' && p.category !== category) return false;
+    if (tech !== 'all' && !(p.technologies || []).includes(tech)) return false;
+    if (year !== 'all' && !(p.date || '').toString().includes(year)) return false;
+    if (search) {
+      const q = search.toLowerCase();
+      const tf = `${p.title_fr || ''} ${p.title_en || ''} ${p.description_fr || ''} ${p.description_en || ''}`.toLowerCase();
+      if (!tf.includes(q)) return false;
+    }
+    return true;
+  });
+
+  renderProjects(filteredProjects, lang);
+  updateResultsCount(filteredProjects.length);
+}
+
+function renderProjects(projects, lang) {
+  const grid  = document.getElementById('projects-grid');
+  const empty = document.getElementById('empty-state');
+
+  if (!projects.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+
+  empty.classList.add('hidden');
+  grid.innerHTML = projects.map(p => renderCard(p, lang)).join('');
+  utils.initScrollAnimations();
+}
+
+function renderCard(p, lang) {
+  const title = utils.getProjectField(p, 'title', lang);
+  const desc  = utils.getProjectField(p, 'description', lang);
+  const [badgeCls] = catMap[p.category] || ['badge-gray'];
+  const catLabel = getCatLabel(p.category, lang);
+  const techBadges = (p.technologies || []).slice(0, 3).map(t => utils.techBadge(t)).join('');
+  const viewLabel = i18n.t('projects.view_project');
+
+  const imgHtml = p.cover_image
+    ? `<img src="${p.cover_image}" alt="${title}" loading="lazy">`
+    : `<div class="project-card-image-placeholder"><i class="fa-solid fa-map-location-dot"></i></div>`;
+
+  return `
+    <article class="project-card fade-in" onclick="location.href='/project/?slug=${p.slug}'">
+      <div class="project-card-image">
+        ${imgHtml}
+        <div class="project-card-category">
+          <span class="badge ${badgeCls}">${catLabel}</span>
+        </div>
+      </div>
+      <div class="project-card-body">
+        <h3 class="project-card-title">${title}</h3>
+        <p class="project-card-desc">${desc}</p>
+        <div class="project-card-meta">
+          ${p.location ? `<span class="project-card-meta-item"><i class="fa-solid fa-location-dot"></i> ${p.location}</span>` : ''}
+          ${p.date ? `<span class="project-card-meta-item"><i class="fa-regular fa-calendar"></i> ${p.date}</span>` : ''}
+        </div>
+        <div class="project-card-tags">${techBadges}</div>
+      </div>
+      <div class="project-card-footer">
+        <a href="/project/?slug=${p.slug}" class="project-card-link">
+          ${viewLabel} <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        ${p.client && p.client !== 'Confidentiel' ? `<span class="project-card-meta-item" style="font-size:0.75rem;color:var(--color-text-muted);"><i class="fa-regular fa-building"></i> ${p.client}</span>` : ''}
+      </div>
+    </article>`;
+}
+
+function getCatLabel(cat, lang) {
+  const key = `projects.categories.${cat}`;
+  const val = i18n.t(key);
+  return val === key ? (catMap[cat]?.[1] || cat) : val;
+}
+
+function updateResultsCount(count) {
+  const el = document.getElementById('filter-results');
+  if (el) {
+    const tpl = i18n.t('projects.results');
+    el.innerHTML = `<strong>${count}</strong> ${tpl.replace('{count}', '').trim() || (count === 1 ? 'projet trouvé' : 'projets trouvés')}`;
+  }
+}
+
+function syncCategoryTags(cat) {
+  document.querySelectorAll('.filter-tag[data-cat]').forEach(tag => {
+    tag.classList.toggle('active', tag.dataset.cat === cat);
+  });
+}
+
+function clearFilters() {
+  currentFilters = { search: '', category: 'all', tech: 'all', year: 'all' };
+  document.getElementById('search-input').value    = '';
+  document.getElementById('category-filter').value = 'all';
+  document.getElementById('tech-filter').value     = 'all';
+  document.getElementById('year-filter').value     = 'all';
+  syncCategoryTags('all');
+  applyFilters();
+}
+
+document.addEventListener('langchange', () => {
+  applyFilters();
+  i18n.apply(document);
+});
+</script>
+
+</body>
+</html>

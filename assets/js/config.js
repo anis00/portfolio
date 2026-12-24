@@ -1,0 +1,69 @@
+/**
+ * PORTFOLIO CONFIGURATION
+ * Anis HARMEL – GIS & Geomatics Expert
+ *
+ * HOW TO CONFIGURE:
+ * 1. Create a Supabase project at https://supabase.com
+ * 2. Copy your project URL and anon key from Project Settings > API
+ * 3. Replace the placeholder values below
+ * 4. Never commit your service_role key here (keep it server-side only)
+ */
+
+const APP_CONFIG = {
+  // ----------------------------------------------------------------
+  // SUPABASE CONFIGURATION
+  // ----------------------------------------------------------------
+  supabase: {
+    url:     'YOUR_SUPABASE_URL',       // e.g. https://xxxx.supabase.co
+    anonKey: 'YOUR_SUPABASE_ANON_KEY',  // Safe for public frontend use
+  },
+
+  // ----------------------------------------------------------------
+  // SITE CONFIGURATION
+  // ----------------------------------------------------------------
+  site: {
+    title:    'Anis HARMEL – Expert SIG & Géomatique',
+    titleEn:  'Anis HARMEL – GIS & Geomatics Expert',
+    email:    'anis.7armel@gmail.com',
+    phone:    '+216 56 555 214',
+    linkedin: 'https://www.linkedin.com/in/anisharmel',
+    github:   'https://github.com/anis00',
+    upwork:   'https://www.upwork.com/freelancers/anisharmel',
+    location: 'Tunis, Tunisie',
+    cvUrl:    '/assets/files/CV_Anis_HARMEL.pdf',
+  },
+
+  // ----------------------------------------------------------------
+  // FEATURES FLAGS
+  // ----------------------------------------------------------------
+  features: {
+    // If false, projects are loaded from /data/projects.json (local fallback)
+    useSupabase: false,
+
+    // Show contact form (requires a form backend like Formspree or Supabase)
+    contactForm: false,
+    contactFormUrl: '',  // e.g. https://formspree.io/f/xxxx
+
+    // Enable project search
+    search: true,
+
+    // Enable language switcher
+    i18n: true,
+  },
+
+  // ----------------------------------------------------------------
+  // DEFAULT LANGUAGE
+  // ----------------------------------------------------------------
+  defaultLang: 'fr',   // 'fr' or 'en'
+
+  // ----------------------------------------------------------------
+  // ANALYTICS (optional)
+  // ----------------------------------------------------------------
+  analytics: {
+    enabled: false,
+    id: '',  // Google Analytics measurement ID
+  },
+};
+
+// Make config globally available
+window.APP_CONFIG = APP_CONFIG;

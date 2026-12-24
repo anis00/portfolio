@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des projets – Admin Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">AH</div>
+        <div>
+          <div class="sidebar-logo-name">Anis HARMEL</div>
+          <div class="sidebar-logo-role">Administration</div>
+        </div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Principal</div>
+        <a href="/admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
+        <a href="/admin/projects.html"  class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span>Gestion des projets</span></a>
+        <a href="/admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+      </div>
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Paramètres</div>
+        <a href="/admin/settings.html"  class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank" class="sidebar-view-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Voir le portfolio</span></a>
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Déconnexion</span></button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <div class="topbar-title">Gestion des projets</div>
+        <div class="topbar-breadcrumb">
+          <a href="/admin/dashboard.html">Admin</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Projets</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="/admin/project-form.html" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-plus"></i>
+          Nouveau projet
+        </a>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <!-- FILTER TOOLBAR -->
+      <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-xl); padding:1.25rem 1.5rem; margin-bottom:1.5rem; display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+        <div style="position:relative; flex:1; min-width:200px;">
+          <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:0.75rem; top:50%; transform:translateY(-50%); color:var(--color-text-muted); font-size:0.85rem;"></i>
+          <input type="text" id="search-projects" placeholder="Rechercher..." class="form-input" style="padding-left:2.25rem; height:38px;">
+        </div>
+        <select id="filter-status" class="form-select" style="height:38px; min-width:150px;">
+          <option value="all">Tous les statuts</option>
+          <option value="published">Publiés</option>
+          <option value="draft">Brouillons</option>
+        </select>
+        <select id="filter-category" class="form-select" style="height:38px; min-width:160px;">
+          <option value="all">Toutes catégories</option>
+          <option value="sig_pro">SIG Pro</option>
+          <option value="onas">ONAS</option>
+          <option value="freelance">Freelance</option>
+          <option value="websig">Web SIG</option>
+          <option value="qgis">QGIS</option>
+          <option value="hydraulic">Hydraulique</option>
+        </select>
+      </div>
+
+      <!-- PROJECTS TABLE -->
+      <div class="admin-table-wrap">
+        <div class="admin-table-header">
+          <div class="admin-table-title" id="table-count">Projets</div>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th style="width:36px;"><input type="checkbox" id="select-all"></th>
+              <th>Titre</th>
+              <th>Catégorie</th>
+              <th>Technologies</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projects-tbody">
+            <tr>
+              <td colspan="7" style="text-align:center; padding:3rem; color:var(--color-text-muted);">
+                <div class="spinner" style="margin:0 auto 1rem;"></div>
+                Chargement des projets...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Supprimer le projet</div>
+      <button class="modal-close" onclick="closeDeleteModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--color-text-mid); line-height:1.6;">
+        Êtes-vous sûr de vouloir supprimer ce projet ? Cette action est irréversible.
+        Les documents associés seront également supprimés.
+      </p>
+      <p style="font-weight:600; margin-top:0.75rem;" id="delete-project-name"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeDeleteModal()">Annuler</button>
+      <button class="btn btn-danger" id="confirm-delete-btn">
+        <i class="fa-solid fa-trash"></i>
+        Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+let allProjects = [];
+let filteredProjects = [];
+let deleteTargetId = null;
+let deleteTargetSlug = null;
+const isConfigured = (() => {
+  const cfg = window.APP_CONFIG?.supabase;
+  return cfg && cfg.url !== 'YOUR_SUPABASE_URL';
+})();
+
+const catLabels = {
+  onas:'ONAS', websig:'Web SIG', qgis:'QGIS', freelance:'Freelance',
+  sig_pro:'SIG Pro', hydraulic:'Hydraulique', cartography:'Cartographie', personal:'Personnel',
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Auth
+  if (isConfigured) {
+    const { data } = await DB.getSession();
+    if (!data?.session) { window.location.href = '/admin/'; return; }
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', async () => {
+    await DB.signOut(); window.location.href = '/admin/';
+  });
+
+  // Filter handlers
+  let searchTimer;
+  document.getElementById('search-projects').addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilters, 300);
+  });
+  document.getElementById('filter-status').addEventListener('change', applyFilters);
+  document.getElementById('filter-category').addEventListener('change', applyFilters);
+
+  await loadProjects();
+
+  // Open "new project" form if action=new in URL
+  if (utils.getUrlParam('action') === 'new') {
+    window.location.href = '/admin/project-form.html';
+  }
+});
+
+async function loadProjects() {
+  try {
+    if (isConfigured) {
+      const { data } = await DB.adminGetProjects({ limit: 200 });
+      allProjects = data || [];
+    } else {
+      const res = await fetch('/data/projects.json');
+      allProjects = await res.json();
+    }
+    applyFilters();
+  } catch (e) {
+    document.getElementById('projects-tbody').innerHTML =
+      '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--color-text-muted);">Erreur lors du chargement.</td></tr>';
+  }
+}
+
+function applyFilters() {
+  const search   = document.getElementById('search-projects').value.toLowerCase();
+  const status   = document.getElementById('filter-status').value;
+  const category = document.getElementById('filter-category').value;
+
+  filteredProjects = allProjects.filter(p => {
+    if (status   !== 'all' && p.status   !== status)   return false;
+    if (category !== 'all' && p.category !== category) return false;
+    if (search) {
+      const t = `${p.title_fr||''} ${p.title_en||''}`.toLowerCase();
+      if (!t.includes(search)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('table-count').textContent = `${filteredProjects.length} projet(s)`;
+  renderTable(filteredProjects);
+}
+
+function renderTable(projects) {
+  const tbody = document.getElementById('projects-tbody');
+  if (!projects.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:3rem;color:var(--color-text-muted);">Aucun projet trouvé.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = projects.map(p => {
+    const title  = p.title_fr || p.title_en || 'Sans titre';
+    const cat    = catLabels[p.category] || p.category || '–';
+    const techs  = (p.technologies || []).slice(0, 3).map(t =>
+      `<span style="font-size:0.7rem;padding:0.15rem 0.5rem;border-radius:999px;background:#e0f2fe;color:#0369a1;">${t}</span>`
+    ).join(' ');
+    const status = p.status === 'published'
+      ? '<span class="status-badge status-published">Publié</span>'
+      : p.status === 'draft'
+      ? '<span class="status-badge status-draft">Brouillon</span>'
+      : '<span class="status-badge status-archived">Archivé</span>';
+    const date = p.date || '–';
+    const id   = p.id || p.slug;
+
+    return `<tr>
+      <td><input type="checkbox" data-id="${id}"></td>
+      <td>
+        <div style="font-weight:500; max-width:260px;">
+          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${title}">${title}</div>
+          <div style="font-size:0.75rem;color:var(--color-text-muted);">/project/?slug=${p.slug}</div>
+        </div>
+      </td>
+      <td>${cat}</td>
+      <td><div style="display:flex;flex-wrap:wrap;gap:0.25rem;">${techs}</div></td>
+      <td>${status}</td>
+      <td style="color:var(--color-text-muted);font-size:0.8rem;">${date}</td>
+      <td>
+        <div style="display:flex;gap:0.3rem;">
+          <a href="/project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir"><i class="fa-solid fa-eye"></i></a>
+          <a href="/admin/project-form.html?id=${id}" class="btn btn-secondary btn-sm btn-icon" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+          ${isConfigured ? `
+            <button onclick="togglePublish('${id}', '${p.status}')" class="btn btn-sm btn-icon ${p.status==='published'?'btn-secondary':'btn-success'}" title="${p.status==='published'?'Dépublier':'Publier'}">
+              <i class="fa-solid ${p.status==='published'?'fa-eye-slash':'fa-globe'}"></i>
+            </button>
+            <button onclick="confirmDelete('${id}', '${title}')" class="btn btn-danger btn-sm btn-icon" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+          ` : ''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function togglePublish(id, currentStatus) {
+  if (!isConfigured) { utils.showToast('Supabase non configuré.', 'error'); return; }
+  const publish = currentStatus !== 'published';
+  const { error } = await DB.adminPublishProject(id, publish);
+  if (error) { utils.showToast('Erreur lors de la mise à jour.', 'error'); return; }
+  utils.showToast(publish ? 'Projet publié.' : 'Projet dépublié.', 'success');
+  await loadProjects();
+}
+
+function confirmDelete(id, title) {
+  deleteTargetId = id;
+  document.getElementById('delete-project-name').textContent = title;
+  document.getElementById('delete-modal').classList.add('open');
+  document.getElementById('confirm-delete-btn').onclick = () => deleteProject(id);
+}
+
+function closeDeleteModal() {
+  document.getElementById('delete-modal').classList.remove('open');
+  deleteTargetId = null;
+}
+
+async function deleteProject(id) {
+  const { error } = await DB.adminDeleteProject(id);
+  closeDeleteModal();
+  if (error) { utils.showToast('Erreur lors de la suppression.', 'error'); return; }
+  utils.showToast('Projet supprimé.', 'success');
+  await loadProjects();
+}
+</script>
+
+</body>
+</html>

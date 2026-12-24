@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos – Anis HARMEL | Expert SIG & Géomatique</title>
+  <meta name="description" content="Profil professionnel d'Anis HARMEL, ingénieur en génie civil spécialisé en SIG, géomatique et hydraulique. 17+ ans d'expérience à l'ONAS Tunisie.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="nav-logo">AH</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Anis HARMEL</span>
+        <span class="nav-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/"              class="nav-link"        data-i18n="nav.home">Accueil</a>
+      <a href="/about.html"    class="nav-link active" data-i18n="nav.about">À propos</a>
+      <a href="/projects.html" class="nav-link"        data-i18n="nav.projects">Projets</a>
+      <a href="/services.html" class="nav-link"        data-i18n="nav.services">Services</a>
+      <a href="/contact.html"  class="nav-link"        data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+      </div>
+      <a href="/contact.html" class="btn btn-primary btn-sm" data-i18n="nav.contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/"              class="nav-link" data-i18n="nav.home">Accueil</a>
+  <a href="/about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+      <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero-grid">
+      <div>
+        <div class="section-eyebrow" style="color: var(--color-accent);" data-i18n="about.eyebrow">Profil professionnel</div>
+        <h1 style="font-size:clamp(2rem,4vw,3rem); font-weight:800; color:#fff; margin-bottom:1rem;">Anis HARMEL</h1>
+        <p style="font-size:1.15rem; color: var(--color-accent); margin-bottom:0.5rem;" data-i18n="hero.subtitle">Water, Sanitation & Geospatial Solutions</p>
+        <p style="color:rgba(255,255,255,0.65); font-size:0.9rem; margin-bottom:1.5rem;">ONAS Tunisia · International Freelance</p>
+        <p style="font-size:1.05rem; color:rgba(255,255,255,0.8); line-height:1.75; margin-bottom:1rem;" data-i18n="about.intro">
+          Je suis Anis HARMEL, ingénieur en génie civil spécialisé en hydraulique, environnement et géomatique.
+        </p>
+        <p style="font-size:0.95rem; color:rgba(255,255,255,0.65); line-height:1.75; margin-bottom:1rem;" data-i18n="about.intro_2">
+          J'occupe des responsabilités dans le domaine SIG à l'Office National de l'Assainissement (ONAS) en Tunisie.
+        </p>
+        <p style="font-size:0.95rem; color:rgba(255,255,255,0.65); line-height:1.75; margin-bottom:2rem;" data-i18n="about.intro_3">
+          Je réalise également des missions freelance à l'international.
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="#" class="btn btn-white" id="cv-btn">
+            <i class="fa-solid fa-file-arrow-down"></i>
+            <span data-i18n="about.download_cv">Télécharger mon CV</span>
+          </a>
+          <a href="/contact.html" class="btn btn-outline-white">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-i18n="nav.contact">Contact</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-photo-wrap">
+          <div class="about-photo-placeholder" id="about-photo-placeholder">
+            <i class="fa-solid fa-user"></i>
+            <span style="font-size:0.8rem;">Anis HARMEL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE TIMELINE -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" data-i18n="about.experience_title">Expérience</div>
+      <h2 class="section-title" data-i18n="about.experience_title">Expérience professionnelle</h2>
+    </div>
+
+    <div class="timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2007 – présent</div>
+        <div class="timeline-title" data-i18n="hero.badge_gis">Responsable SIG / Ingénieur Géomaticien</div>
+        <div class="timeline-org">ONAS – Office National de l'Assainissement, Tunisie</div>
+        <div class="timeline-desc">
+          Responsabilité du système d'information géographique pour la direction régionale de Tunis.
+          Conception et administration de la base de données spatiale des réseaux d'assainissement.
+          Développement d'applications Web SIG et de plugins QGIS.
+          Déploiement de solutions mobiles QField pour la collecte terrain.
+          Formation des équipes techniques.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">2015 – présent</div>
+        <div class="timeline-title">Consultant SIG Freelance</div>
+        <div class="timeline-org">Missions internationales – Afrique du Nord et Afrique subsaharienne</div>
+        <div class="timeline-desc">
+          Missions de conseil et de réalisation en SIG, cartographie des réseaux et analyse spatiale pour des bureaux d'études,
+          des opérateurs de réseaux et des organismes internationaux. Développement QGIS, déploiement QField,
+          cartographie de réseaux AEP et assainissement, études hydrauliques.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" data-i18n="about.skills_title">Compétences</div>
+      <h2 class="section-title" data-i18n="about.skills_title">Compétences techniques</h2>
+    </div>
+
+    <div class="skills-grid fade-in">
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-map"></i> SIG / GIS</div>
+        <div class="skill-tags">
+          <span class="skill-tag">QGIS</span>
+          <span class="skill-tag">ArcGIS</span>
+          <span class="skill-tag">PyQGIS</span>
+          <span class="skill-tag">QField</span>
+          <span class="skill-tag">Plugins QGIS</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-database"></i> Bases de données</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">PostGIS</span>
+          <span class="skill-tag">SQL avancé</span>
+          <span class="skill-tag">Modélisation spatiale</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-globe"></i> Web SIG</div>
+        <div class="skill-tags">
+          <span class="skill-tag">GeoServer</span>
+          <span class="skill-tag">Lizmap</span>
+          <span class="skill-tag">QGIS Server</span>
+          <span class="skill-tag">Leaflet</span>
+          <span class="skill-tag">OpenLayers</span>
+          <span class="skill-tag">WMS/WFS</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-code"></i> Développement</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-network-wired"></i> Réseaux</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AEP</span>
+          <span class="skill-tag">Assainissement</span>
+          <span class="skill-tag">SIG des réseaux</span>
+          <span class="skill-tag">Asset management</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-water"></i> Hydraulique</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HEC-RAS</span>
+          <span class="skill-tag">EPANET</span>
+          <span class="skill-tag">Bassins versants</span>
+          <span class="skill-tag">MNT/SRTM</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-file-code"></i> Données géo</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SHP / GeoPackage</span>
+          <span class="skill-tag">GeoJSON</span>
+          <span class="skill-tag">KML / KMZ</span>
+          <span class="skill-tag">CSV / Excel</span>
+          <span class="skill-tag">Raster / GeoTIFF</span>
+        </div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title"><i class="fa-solid fa-language"></i> Langues</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Arabe (natif)</span>
+          <span class="skill-tag">Français (courant)</span>
+          <span class="skill-tag">Anglais (professionnel)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATION -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" data-i18n="about.education_title">Formation</div>
+      <h2 class="section-title" data-i18n="about.education_title">Formation académique</h2>
+    </div>
+
+    <div class="timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Ingénieur</div>
+        <div class="timeline-title">Ingénieur en Génie Civil</div>
+        <div class="timeline-org">Spécialisation : Hydraulique, Environnement et Aménagement</div>
+        <div class="timeline-desc">Formation d'ingénieur en génie civil avec spécialisation dans les domaines de l'hydraulique, de l'environnement et de l'aménagement du territoire.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Formation continue</div>
+        <div class="timeline-title">Certifications & Formations professionnelles</div>
+        <div class="timeline-org">SIG, Géomatique, Développement logiciel</div>
+        <div class="timeline-desc">Formations continues en QGIS, PostGIS, développement d'applications Web SIG et gestion de bases de données spatiales.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="cta-title" data-i18n="contact.info_title">Travaillons ensemble</h2>
+    <p class="cta-desc" data-i18n="contact.info_desc">Disponible pour des missions freelance et des collaborations techniques.</p>
+    <div class="cta-actions">
+      <a href="/contact.html" class="btn btn-white btn-lg">
+        <i class="fa-solid fa-envelope"></i>
+        <span data-i18n="contact.form_send">Me contacter</span>
+      </a>
+      <a href="/projects.html" class="btn btn-outline-white btn-lg" data-i18n="projects.view_all">
+        <i class="fa-solid fa-layer-group"></i>
+        Mes projets
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding-block:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
+      <span>&copy; <span id="footer-year"></span> Anis HARMEL. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+      <div class="footer-bottom-links">
+        <a href="/projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
+        <a href="/contact.html"  class="footer-bottom-link" data-i18n="nav.contact">Contact</a>
+        <a href="/admin/"        class="footer-bottom-link">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  utils.initNavbar();
+  utils.initBackToTop();
+  utils.initScrollAnimations();
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  const cfg = window.APP_CONFIG?.site;
+  if (cfg?.cvUrl) {
+    const cvBtn = document.getElementById('cv-btn');
+    if (cvBtn) { cvBtn.href = cfg.cvUrl; cvBtn.setAttribute('download',''); }
+  }
+
+  // Check for profile photo
+  const photoPlaceholder = document.getElementById('about-photo-placeholder');
+  if (photoPlaceholder) {
+    const img = new Image();
+    img.src = '/assets/images/anis-harmel.jpg';
+    img.onload = () => {
+      photoPlaceholder.parentElement.innerHTML = `<img src="/assets/images/anis-harmel.jpg" alt="Anis HARMEL" loading="lazy">`;
+    };
+  }
+});
+</script>
+
+</body>
+</html>

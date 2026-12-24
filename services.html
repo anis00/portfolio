@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services – Anis HARMEL | Expert SIG & Géomatique</title>
+  <meta name="description" content="Services professionnels SIG : GIS database design, QGIS/PyQGIS développement, Web GIS, cartographie réseaux, analyse spatiale, QField mobile.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="nav-logo">AH</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Anis HARMEL</span>
+        <span class="nav-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/"              class="nav-link"        data-i18n="nav.home">Accueil</a>
+      <a href="/about.html"    class="nav-link"        data-i18n="nav.about">À propos</a>
+      <a href="/projects.html" class="nav-link"        data-i18n="nav.projects">Projets</a>
+      <a href="/services.html" class="nav-link active" data-i18n="nav.services">Services</a>
+      <a href="/contact.html"  class="nav-link"        data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+      </div>
+      <a href="/contact.html" class="btn btn-primary btn-sm" data-i18n="nav.contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/"              class="nav-link" data-i18n="nav.home">Accueil</a>
+  <a href="/about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+      <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="section-eyebrow" style="color:var(--color-accent); justify-content:center;" data-i18n="services.eyebrow">Prestations</div>
+    <h1 class="page-header-title" data-i18n="services.title">Services professionnels</h1>
+    <p class="page-header-desc" data-i18n="services.description">
+      Des services géospatials complets pour vos projets de cartographie, d'analyse spatiale et d'infrastructure.
+    </p>
+  </div>
+</div>
+
+<!-- SERVICES GRID -->
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="services-grid">
+
+        <div class="service-card fade-in">
+          <div class="service-icon-wrap"><i class="fa-solid fa-database"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.gis_db.title">GIS Database Design & Management</h3>
+          <p class="service-desc" data-i18n="services.services_list.gis_db.desc">
+            Conception et administration de bases de données spatiales PostgreSQL/PostGIS.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> PostgreSQL & PostGIS</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Modélisation spatiale</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Administration BDD</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Optimisation des requêtes</div>
+          </div>
+        </div>
+
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon-wrap"><i class="fa-solid fa-code"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.qgis_dev.title">QGIS / PyQGIS Development</h3>
+          <p class="service-desc" data-i18n="services.services_list.qgis_dev.desc">
+            Développement de plugins QGIS et automatisation avec PyQGIS.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Plugins QGIS</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Automatisation PyQGIS</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Traitements personnalisés</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Scripts Python</div>
+          </div>
+        </div>
+
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon-wrap"><i class="fa-solid fa-globe"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.websig.title">Web GIS Application Development</h3>
+          <p class="service-desc" data-i18n="services.services_list.websig.desc">
+            Applications cartographiques web avec Leaflet, OpenLayers et GeoServer.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Leaflet & OpenLayers</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> GeoServer / Lizmap</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Cartes interactives</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> API géospatiales</div>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon-wrap"><i class="fa-solid fa-network-wired"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.network.title">Utility Network Mapping</h3>
+          <p class="service-desc" data-i18n="services.services_list.network.desc">
+            Inventaire et cartographie des réseaux d'eau potable et d'assainissement.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Réseaux AEP & assainissement</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Inventaire terrain</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Modélisation hydraulique</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Asset management</div>
+          </div>
+        </div>
+
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon-wrap"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.analysis.title">Spatial Data Analysis</h3>
+          <p class="service-desc" data-i18n="services.services_list.analysis.desc">
+            Analyse spatiale avancée, traitements raster/vecteur et cartes thématiques.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Analyse spatiale</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Traitements raster</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Cartes thématiques</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Statistiques spatiales</div>
+          </div>
+        </div>
+
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon-wrap"><i class="fa-solid fa-robot"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.automation.title">GIS Automation</h3>
+          <p class="service-desc" data-i18n="services.services_list.automation.desc">
+            Automatisation des processus SIG et création de pipelines de traitement.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Scripts Python</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Pipelines ETL</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Automatisation QGIS</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Intégration cloud</div>
+          </div>
+        </div>
+
+        <div class="service-card fade-in">
+          <div class="service-icon-wrap"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.mobile.title">Mobile GIS Solutions</h3>
+          <p class="service-desc" data-i18n="services.services_list.mobile.desc">
+            Solutions mobiles pour la collecte de données terrain avec QField.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> QField</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Collecte terrain</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Synchronisation</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Formulaires mobiles</div>
+          </div>
+        </div>
+
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon-wrap"><i class="fa-solid fa-water"></i></div>
+          <h3 class="service-title" data-i18n="services.services_list.hydraulic.title">Hydraulic and Site Planning</h3>
+          <p class="service-desc" data-i18n="services.services_list.hydraulic.desc">
+            Études hydrauliques, bassins versants et planification d'aménagements.
+          </p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Études hydrauliques</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Bassins versants</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Modélisation HEC-RAS</div>
+            <div class="service-feature"><i class="fa-solid fa-check"></i> Planification urbaine</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE ME -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-eyebrow">Avantages</div>
+        <h2 class="section-title">Pourquoi travailler avec moi ?</h2>
+      </div>
+
+      <div class="expertise-grid">
+        <div class="expertise-card fade-in">
+          <div class="expertise-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h3 class="expertise-title">17+ ans d'expérience</h3>
+          <p class="expertise-desc">Une expérience terrain significative acquise dans des environnements opérationnels complexes, en Tunisie et à l'international.</p>
+        </div>
+
+        <div class="expertise-card fade-in fade-in-delay-1">
+          <div class="expertise-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3 class="expertise-title">Expertise technique complète</h3>
+          <p class="expertise-desc">Maîtrise de l'ensemble de la chaîne SIG : base de données, traitement, visualisation, Web SIG et terrain.</p>
+        </div>
+
+        <div class="expertise-card fade-in fade-in-delay-2">
+          <div class="expertise-icon"><i class="fa-solid fa-globe"></i></div>
+          <h3 class="expertise-title">Dimension internationale</h3>
+          <p class="expertise-desc">Missions réalisées dans plusieurs pays. Capacité à travailler à distance et à s'adapter aux contextes locaux.</p>
+        </div>
+
+        <div class="expertise-card fade-in">
+          <div class="expertise-icon"><i class="fa-solid fa-clock"></i></div>
+          <h3 class="expertise-title">Réactivité et fiabilité</h3>
+          <p class="expertise-desc">Respect des délais et des engagements. Communication régulière sur l'avancement des projets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="cta-title">Prêt à démarrer votre projet ?</h2>
+    <p class="cta-desc" data-i18n="contact.info_desc">Disponible pour des missions freelance à l'international.</p>
+    <div class="cta-actions">
+      <a href="/contact.html" class="btn btn-white btn-lg">
+        <i class="fa-solid fa-envelope"></i>
+        <span data-i18n="services.cta">Me contacter</span>
+      </a>
+      <a href="/projects.html" class="btn btn-outline-white btn-lg" data-i18n="projects.view_all">
+        Voir mes projets
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding-block:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
+      <span>&copy; <span id="footer-year"></span> Anis HARMEL. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+      <div class="footer-bottom-links">
+        <a href="/projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
+        <a href="/contact.html"  class="footer-bottom-link" data-i18n="nav.contact">Contact</a>
+        <a href="/admin/"        class="footer-bottom-link">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  utils.initNavbar();
+  utils.initBackToTop();
+  utils.initScrollAnimations();
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projet – Anis HARMEL</title>
+  <meta name="description" content="">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/main.css">
+
+  <!-- Dynamic OG tags will be set by JS -->
+  <meta property="og:type"  content="article" id="og-type">
+  <meta property="og:title" content="" id="og-title">
+  <meta property="og:description" content="" id="og-desc">
+  <meta property="og:image" content="" id="og-image">
+  <meta property="og:url"   content="" id="og-url">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="nav-logo">AH</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Anis HARMEL</span>
+        <span class="nav-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/"              class="nav-link"        data-i18n="nav.home">Accueil</a>
+      <a href="/about.html"    class="nav-link"        data-i18n="nav.about">À propos</a>
+      <a href="/projects.html" class="nav-link active" data-i18n="nav.projects">Projets</a>
+      <a href="/services.html" class="nav-link"        data-i18n="nav.services">Services</a>
+      <a href="/contact.html"  class="nav-link"        data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+      </div>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/"              class="nav-link" data-i18n="nav.home">Accueil</a>
+  <a href="/about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+      <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LOADING STATE
+     ============================================================ -->
+<div id="loading-state" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding-top: var(--nav-height);">
+  <div class="loading-spinner"><div class="spinner"></div></div>
+</div>
+
+<!-- ============================================================
+     NOT FOUND STATE
+     ============================================================ -->
+<div id="not-found-state" class="hidden" style="padding-top: var(--nav-height);">
+  <div class="page-404" style="min-height: calc(100vh - var(--nav-height));">
+    <div>
+      <div class="page-404-code">404</div>
+      <h1 class="page-404-title" data-i18n="project_detail.not_found">Projet introuvable</h1>
+      <p class="page-404-desc" data-i18n="project_detail.not_found_desc">Le projet que vous recherchez n'existe pas ou a été déplacé.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="/projects.html" class="btn btn-white btn-lg" data-i18n="project_detail.back">Retour aux projets</a>
+        <a href="/" class="btn btn-outline-white btn-lg" data-i18n="nav.home">Accueil</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PROJECT CONTENT (rendered by JS)
+     ============================================================ -->
+<main id="project-content" class="hidden project-detail">
+  <!-- Cover -->
+  <div class="project-cover" id="project-cover">
+    <img id="cover-img" src="" alt="" loading="lazy" style="display:none;">
+    <div class="project-cover-overlay">
+      <div class="project-cover-content">
+        <div class="project-breadcrumb">
+          <a href="/" data-i18n="nav.home">Accueil</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <a href="/projects.html" data-i18n="nav.projects">Projets</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span id="breadcrumb-title"></span>
+        </div>
+        <h1 class="project-cover-title" id="project-title"></h1>
+        <div class="project-cover-tags" id="project-cover-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="container project-layout">
+    <!-- Main content -->
+    <div class="project-main">
+
+      <!-- Summary -->
+      <div class="project-section" id="section-overview">
+        <h2 class="project-section-title">
+          <i class="fa-solid fa-circle-info"></i>
+          <span data-i18n="project_detail.overview">Présentation générale</span>
+        </h2>
+        <p id="project-description" style="font-size:1.05rem; line-height:1.75; color: var(--color-text-mid);"></p>
+      </div>
+
+      <!-- Context & objectives -->
+      <div class="project-section" id="section-context">
+        <h2 class="project-section-title">
+          <i class="fa-solid fa-bullseye"></i>
+          <span data-i18n="project_detail.context">Contexte et objectifs</span>
+        </h2>
+        <div id="project-context" style="color: var(--color-text-mid); line-height:1.7;"></div>
+        <div id="project-objectives" style="margin-top:1rem;"></div>
+      </div>
+
+      <!-- Missions -->
+      <div class="project-section" id="section-missions">
+        <h2 class="project-section-title">
+          <i class="fa-solid fa-list-check"></i>
+          <span data-i18n="project_detail.missions">Missions et responsabilités</span>
+        </h2>
+        <div id="project-missions" style="color: var(--color-text-mid); line-height:1.75;"></div>
+      </div>
+
+      <!-- Technologies -->
+      <div class="project-section" id="section-tech">
+        <h2 class="project-section-title">
+          <i class="fa-solid fa-code"></i>
+          <span data-i18n="project_detail.technologies">Technologies utilisées</span>
+        </h2>
+        <div class="tech-stack" id="project-tech"></div>
+      </div>
+
+      <!-- Results -->
+      <div class="project-section" id="section-results">
+        <h2 class="project-section-title">
+          <i class="fa-solid fa-chart-line"></i>
+          <span data-i18n="project_detail.results">Résultats et livrables</span>
+        </h2>
+        <div class="results-list" id="project-results"></div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="project-section" id="section-gallery">
+        <h2 class="project-section-title">
+          <i class="fa-solid fa-images"></i>
+          <span data-i18n="project_detail.gallery">Galerie multimédia</span>
+        </h2>
+        <div class="project-gallery" id="project-gallery"></div>
+      </div>
+
+      <!-- Documents -->
+      <div class="project-section" id="section-documents">
+        <h2 class="project-section-title">
+          <i class="fa-solid fa-folder-open"></i>
+          <span data-i18n="project_detail.documents">Documents et fichiers</span>
+        </h2>
+        <div class="documents-section" id="project-documents"></div>
+      </div>
+
+      <!-- Project navigation -->
+      <div class="project-nav" id="project-nav"></div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="project-sidebar">
+
+      <!-- Project info card -->
+      <div class="project-info-card">
+        <div class="project-info-header" data-i18n="project_detail.overview">Informations</div>
+        <div class="project-info-body" id="project-info-body"></div>
+      </div>
+
+      <!-- Share card -->
+      <div class="share-card">
+        <div class="share-title">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span data-i18n="project_detail.share">Partager ce projet</span>
+        </div>
+        <div class="share-url-wrap">
+          <input type="text" class="share-url-input" id="share-url-input" readonly>
+          <button class="btn btn-secondary btn-sm" id="copy-url-btn" title="Copier">
+            <i class="fa-solid fa-copy"></i>
+          </button>
+        </div>
+        <div class="share-buttons" id="share-buttons"></div>
+      </div>
+
+      <!-- Back to projects -->
+      <a href="/projects.html" class="btn btn-outline" style="width:100%; justify-content:center;">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span data-i18n="project_detail.back">Retour aux projets</span>
+      </a>
+
+    </aside>
+  </div>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding-block:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
+      <span>&copy; <span id="footer-year"></span> Anis HARMEL.</span>
+      <div class="footer-bottom-links">
+        <a href="/projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
+        <a href="/contact.html"  class="footer-bottom-link" data-i18n="nav.contact">Contact</a>
+        <a href="/admin/"        class="footer-bottom-link">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+let currentProject = null;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  utils.initNavbar();
+  utils.initBackToTop();
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  initLightbox();
+
+  const slug = utils.getUrlParam('slug');
+  if (!slug) { showNotFound(); return; }
+
+  await loadProject(slug);
+});
+
+async function loadProject(slug) {
+  const { data: project, error } = await DB.getProjectBySlug(slug);
+
+  if (error || !project) { showNotFound(); return; }
+  currentProject = project;
+
+  renderProject(project, i18n.lang || 'fr');
+  document.getElementById('loading-state').style.display = 'none';
+  document.getElementById('project-content').classList.remove('hidden');
+}
+
+function renderProject(p, lang) {
+  const title = utils.getProjectField(p, 'title', lang);
+  const desc  = utils.getProjectField(p, 'description', lang);
+
+  // Update document title & meta
+  document.title = `${title} – Anis HARMEL`;
+  document.getElementById('og-title').content = title;
+  document.getElementById('og-desc').content  = desc;
+  document.getElementById('og-url').content   = window.location.href;
+  if (p.cover_image) document.getElementById('og-image').content = p.cover_image;
+
+  // Cover
+  if (p.cover_image) {
+    const img = document.getElementById('cover-img');
+    img.src   = p.cover_image;
+    img.alt   = title;
+    img.style.display = 'block';
+  } else {
+    document.getElementById('project-cover').style.background =
+      'linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-light) 100%)';
+  }
+
+  document.getElementById('breadcrumb-title').textContent = title.length > 40 ? title.substring(0,40)+'…' : title;
+  document.getElementById('project-title').textContent   = title;
+
+  // Cover tags
+  const techTags = (p.technologies || []).map(t => `<span class="badge badge-blue" style="border:1px solid rgba(255,255,255,0.3); background:rgba(255,255,255,0.15); color:#fff;">${t}</span>`).join('');
+  document.getElementById('project-cover-tags').innerHTML = techTags;
+
+  // Description
+  document.getElementById('project-description').textContent = desc;
+
+  // Context
+  const ctx = utils.getProjectField(p, 'context', lang);
+  if (ctx) {
+    document.getElementById('project-context').textContent = ctx;
+  } else {
+    document.getElementById('section-context').style.display = 'none';
+  }
+
+  // Objectives
+  const objs = p[`objectives_${lang}`] || p.objectives_fr || p.objectives_en || p.objectives;
+  if (objs && objs.length) {
+    document.getElementById('project-objectives').innerHTML = objs.map(o =>
+      `<div class="result-item"><i class="fa-solid fa-check-circle"></i><span class="result-text">${o}</span></div>`
+    ).join('');
+  }
+
+  // Missions
+  const missions = utils.getProjectField(p, 'missions', lang);
+  if (missions) {
+    document.getElementById('project-missions').textContent = missions;
+  } else {
+    document.getElementById('section-missions').style.display = 'none';
+  }
+
+  // Technologies
+  const techEl = document.getElementById('project-tech');
+  if (p.technologies && p.technologies.length) {
+    const techIconMap = {
+      QGIS: 'fa-layer-group', PyQGIS: 'fa-code', Python: 'fa-code',
+      PostgreSQL: 'fa-database', PostGIS: 'fa-database', GeoServer: 'fa-server',
+      Leaflet: 'fa-map', OpenLayers: 'fa-map', Lizmap: 'fa-globe',
+      QField: 'fa-mobile-screen', 'QGIS Server': 'fa-server',
+      'HEC-RAS': 'fa-water', EPANET: 'fa-network-wired',
+    };
+    techEl.innerHTML = p.technologies.map(t =>
+      `<div class="tech-item">
+         <i class="fa-solid ${techIconMap[t] || 'fa-tools'}"></i>
+         <span>${t}</span>
+       </div>`
+    ).join('');
+  } else {
+    document.getElementById('section-tech').style.display = 'none';
+  }
+
+  // Results
+  const results = p[`results_${lang}`] || p.results_fr || p.results_en || p.results;
+  if (results && results.length) {
+    document.getElementById('project-results').innerHTML = results.map(r =>
+      `<div class="result-item">
+         <i class="fa-solid fa-circle-check"></i>
+         <span class="result-text">${r}</span>
+       </div>`
+    ).join('');
+  } else {
+    document.getElementById('section-results').style.display = 'none';
+  }
+
+  // Gallery
+  const gallery = p.gallery || [];
+  if (gallery.length) {
+    document.getElementById('project-gallery').innerHTML = gallery.map((img, i) =>
+      `<div class="gallery-item" onclick="openLightbox('${img}')">
+         <img src="${img}" alt="${title} – image ${i+1}" loading="lazy">
+         <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+       </div>`
+    ).join('');
+  } else {
+    document.getElementById('section-gallery').style.display = 'none';
+  }
+
+  // Documents
+  renderDocuments(p.documents || [], lang);
+
+  // Sidebar info
+  renderSidebarInfo(p, lang);
+
+  // Share
+  setupShare(p, title);
+
+  // Load adjacent projects for nav
+  loadAdjacentProjects(p.slug, lang);
+}
+
+function renderDocuments(documents, lang) {
+  if (!documents.length) {
+    document.getElementById('section-documents').style.display = 'none';
+    return;
+  }
+
+  const catOrder = ['reports','geodata','maps','apps','code','other'];
+  const catLabels = {
+    reports: i18n.t('project_detail.doc_categories.reports'),
+    geodata: i18n.t('project_detail.doc_categories.geodata'),
+    maps:    i18n.t('project_detail.doc_categories.maps'),
+    apps:    i18n.t('project_detail.doc_categories.apps'),
+    code:    i18n.t('project_detail.doc_categories.code'),
+    other:   i18n.t('project_detail.doc_categories.other'),
+  };
+
+  // Group by category
+  const groups = {};
+  documents.forEach(doc => {
+    const cat = doc.category || 'other';
+    if (!groups[cat]) groups[cat] = [];
+    groups[cat].push(doc);
+  });
+
+  const html = catOrder
+    .filter(cat => groups[cat] && groups[cat].length)
+    .map(cat => {
+      const label = catLabels[cat] || cat;
+      const items = groups[cat].map(doc => renderDocumentItem(doc, lang)).join('');
+      return `
+        <div class="documents-category">
+          <div class="documents-category-title">
+            <i class="fa-solid fa-folder"></i>
+            ${label}
+          </div>
+          <div class="document-list">${items}</div>
+        </div>`;
+    }).join('');
+
+  document.getElementById('project-documents').innerHTML = html;
+}
+
+function renderDocumentItem(doc, lang) {
+  const { icon, cls } = utils.getFileIcon(doc.name || doc.file_name || '');
+  const name  = doc.name || doc.file_name || 'Document';
+  const desc  = doc.description || '';
+  const size  = doc.size ? utils.formatFileSize(doc.size) : '';
+  const date  = doc.date ? utils.formatDate(doc.date, lang) : '';
+  const url   = doc.url || doc.file_url || '#';
+  const downloadLabel = i18n.t('project_detail.download');
+  const previewLabel  = i18n.t('project_detail.preview');
+  const ext = (name.split('.').pop() || '').toUpperCase();
+  const canPreview = ['PDF','PNG','JPG','JPEG'].includes(ext);
+
+  return `
+    <div class="document-item">
+      <div class="document-icon ${cls}">
+        <i class="fa-solid ${icon}"></i>
+      </div>
+      <div class="document-info">
+        <div class="document-name" title="${name}">${name}</div>
+        ${desc ? `<div class="document-desc">${desc}</div>` : ''}
+      </div>
+      <div class="document-meta">
+        ${size ? `<span>${size}</span>` : ''}
+        ${ext ? `<span class="badge badge-gray">${ext}</span>` : ''}
+        ${date ? `<span>${date}</span>` : ''}
+      </div>
+      <div class="document-actions">
+        ${canPreview && url !== '#' ? `<a href="${url}" target="_blank" class="document-btn" title="${previewLabel}"><i class="fa-solid fa-eye"></i></a>` : ''}
+        ${url !== '#' ? `<a href="${url}" download class="document-btn" title="${downloadLabel}"><i class="fa-solid fa-download"></i></a>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderSidebarInfo(p, lang) {
+  const rows = [];
+  const clientLabel   = i18n.t('project_detail.client');
+  const locationLabel = i18n.t('project_detail.location');
+  const dateLabel     = i18n.t('project_detail.date');
+  const categoryLabel = i18n.t('project_detail.category');
+
+  if (p.client && p.client !== 'Confidentiel') {
+    rows.push({ label: clientLabel, value: p.client });
+  }
+  if (p.location) rows.push({ label: locationLabel, value: p.location });
+  if (p.date)     rows.push({ label: dateLabel, value: p.date });
+  if (p.category) {
+    const catKey = `projects.categories.${p.category}`;
+    const catVal = i18n.t(catKey);
+    rows.push({ label: categoryLabel, value: catVal === catKey ? p.category : catVal });
+  }
+
+  document.getElementById('project-info-body').innerHTML = rows.map(r => `
+    <div class="project-info-row">
+      <span class="project-info-label">${r.label}</span>
+      <span class="project-info-value">${r.value}</span>
+    </div>`).join('');
+
+  // External links
+  if (p.links && p.links.length) {
+    const linksHtml = p.links.map(l =>
+      `<a href="${l.url}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; margin-top:0.5rem;">
+         <i class="fa-solid fa-external-link"></i> ${l.label}
+       </a>`
+    ).join('');
+    document.getElementById('project-info-body').insertAdjacentHTML('beforeend', linksHtml);
+  }
+}
+
+function setupShare(p, title) {
+  const url = window.location.href;
+  document.getElementById('share-url-input').value = url;
+
+  const copyBtn = document.getElementById('copy-url-btn');
+  copyBtn.addEventListener('click', async () => {
+    await utils.copyToClipboard(url);
+    utils.showToast(i18n.t('project_detail.link_copied'), 'success', 2000);
+    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+    setTimeout(() => copyBtn.innerHTML = '<i class="fa-solid fa-copy"></i>', 2000);
+  });
+
+  const shares = utils.buildShareUrls(url, title);
+  document.getElementById('share-buttons').innerHTML = `
+    <a href="${shares.linkedin}" target="_blank" rel="noopener" class="share-btn share-btn-linkedin">
+      <i class="fa-brands fa-linkedin-in"></i> ${i18n.t('project_detail.share_linkedin')}
+    </a>
+    <a href="${shares.whatsapp}" target="_blank" rel="noopener" class="share-btn share-btn-whatsapp">
+      <i class="fa-brands fa-whatsapp"></i> ${i18n.t('project_detail.share_whatsapp')}
+    </a>
+    <a href="${shares.email}" class="share-btn share-btn-email">
+      <i class="fa-solid fa-envelope"></i> ${i18n.t('project_detail.share_email')}
+    </a>`;
+}
+
+async function loadAdjacentProjects(slug, lang) {
+  const { prev, next } = await DB.getAdjacentProjects(slug);
+  const navEl = document.getElementById('project-nav');
+  if (!prev && !next) { navEl.style.display = 'none'; return; }
+
+  const prevLabel = i18n.t('project_detail.prev_project');
+  const nextLabel = i18n.t('project_detail.next_project');
+
+  navEl.innerHTML = `
+    ${prev ? `
+      <a href="/project/?slug=${prev.slug}" class="project-nav-item prev">
+        <span class="project-nav-direction"><i class="fa-solid fa-arrow-left"></i> ${prevLabel}</span>
+        <span class="project-nav-title">${utils.getProjectField(prev, 'title', lang)}</span>
+      </a>` : '<div></div>'}
+    ${next ? `
+      <a href="/project/?slug=${next.slug}" class="project-nav-item next">
+        <span class="project-nav-direction">${nextLabel} <i class="fa-solid fa-arrow-right"></i></span>
+        <span class="project-nav-title">${utils.getProjectField(next, 'title', lang)}</span>
+      </a>` : '<div></div>'}`;
+}
+
+function showNotFound() {
+  document.getElementById('loading-state').style.display = 'none';
+  document.getElementById('not-found-state').classList.remove('hidden');
+}
+
+function initLightbox() {
+  const lightbox  = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn  = document.getElementById('lightbox-close');
+
+  window.openLightbox = (src) => {
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// Re-render on language change
+document.addEventListener('langchange', () => {
+  if (currentProject) renderProject(currentProject, i18n.lang);
+  i18n.apply(document);
+});
+</script>
+
+</body>
+</html>

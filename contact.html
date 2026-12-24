@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Anis HARMEL | Expert SIG & Géomatique</title>
+  <meta name="description" content="Contacter Anis HARMEL, expert SIG et géomatique. Disponible pour des missions freelance internationales.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="nav-logo">AH</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Anis HARMEL</span>
+        <span class="nav-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/"              class="nav-link"        data-i18n="nav.home">Accueil</a>
+      <a href="/about.html"    class="nav-link"        data-i18n="nav.about">À propos</a>
+      <a href="/projects.html" class="nav-link"        data-i18n="nav.projects">Projets</a>
+      <a href="/services.html" class="nav-link"        data-i18n="nav.services">Services</a>
+      <a href="/contact.html"  class="nav-link active" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+      </div>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/"              class="nav-link" data-i18n="nav.home">Accueil</a>
+  <a href="/about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+      <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container">
+    <div class="section-eyebrow" style="color:var(--color-accent); justify-content:center;" data-i18n="contact.eyebrow">Prendre contact</div>
+    <h1 class="page-header-title" data-i18n="contact.title">Contact</h1>
+    <p class="page-header-desc" data-i18n="contact.description">
+      Disponible pour des missions freelance, des collaborations techniques et des projets à l'international.
+    </p>
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left: Info card -->
+        <div class="contact-info-card fade-in">
+          <h2 class="contact-info-title" data-i18n="contact.info_title">Contactez-moi</h2>
+          <p class="contact-info-desc" data-i18n="contact.info_desc">
+            N'hésitez pas à me contacter pour discuter de vos projets SIG, de cartographie ou d'hydraulique.
+          </p>
+
+          <div class="contact-items">
+            <div class="contact-item" id="contact-email-wrap">
+              <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <div class="contact-item-label" data-i18n="contact.email_label">Adresse e-mail</div>
+                <div class="contact-item-value">
+                  <a href="mailto:anis.7armel@gmail.com" id="contact-email-link">anis.7armel@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <div class="contact-item-label" data-i18n="contact.phone_label">Téléphone</div>
+                <div class="contact-item-value">
+                  <a href="tel:+21656555214">+216 56 555 214</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item" id="contact-linkedin-wrap">
+              <div class="contact-item-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div>
+                <div class="contact-item-label" data-i18n="contact.linkedin_label">LinkedIn</div>
+                <div class="contact-item-value">
+                  <a href="https://www.linkedin.com/in/anisharmel" id="contact-linkedin-link" target="_blank" rel="noopener">linkedin.com/in/anisharmel</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <div class="contact-item-label" data-i18n="contact.location_label">Localisation</div>
+                <div class="contact-item-value" data-i18n="contact.location_value">Tunis, Tunisie</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-briefcase"></i></div>
+              <div>
+                <div class="contact-item-label" data-i18n="contact.availability_label">Disponibilité</div>
+                <div class="contact-item-value" data-i18n="contact.availability_value">Missions freelance internationales</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" class="social-link" id="social-linkedin" title="LinkedIn" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/anis00" class="social-link" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="social-link" id="social-upwork" title="Upwork" aria-label="Upwork">
+              <i class="fa-solid fa-briefcase"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-card fade-in fade-in-delay-1">
+          <h2 style="font-size:1.5rem; font-weight:700; color:var(--color-navy); margin-bottom:0.5rem;" data-i18n="contact.form_title">Envoyer un message</h2>
+          <p style="font-size:0.875rem; color:var(--color-text-muted); margin-bottom:1.5rem;" data-i18n="contact.form_note">
+            Réponse habituelle sous 24-48 heures.
+          </p>
+
+          <div id="form-success" class="hidden" style="background:#dcfce7; border:1px solid #bbf7d0; border-radius:0.5rem; padding:1rem 1.25rem; font-size:0.875rem; color:#15803d; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.75rem;">
+            <i class="fa-solid fa-circle-check"></i>
+            <span data-i18n="contact.form_success">Message envoyé avec succès !</span>
+          </div>
+
+          <div id="form-error" class="hidden" style="background:#fee2e2; border:1px solid #fecaca; border-radius:0.5rem; padding:1rem 1.25rem; font-size:0.875rem; color:#dc2626; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.75rem;">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <span data-i18n="contact.form_error">Une erreur est survenue.</span>
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="form-name" data-i18n="contact.form_name">Nom complet</label>
+                <input type="text" id="form-name" class="form-input" required
+                  data-i18n-attr="placeholder:contact.form_name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="form-email" data-i18n="contact.form_email">Adresse e-mail</label>
+                <input type="email" id="form-email" class="form-input" required
+                  data-i18n-attr="placeholder:contact.form_email">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-subject" data-i18n="contact.form_subject">Sujet</label>
+              <input type="text" id="form-subject" class="form-input"
+                data-i18n-attr="placeholder:contact.form_subject">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-message" data-i18n="contact.form_message">Message</label>
+              <textarea id="form-message" class="form-textarea" rows="6" required
+                data-i18n-attr="placeholder:contact.form_message"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:0.85rem;" id="form-submit">
+              <i class="fa-solid fa-paper-plane" id="submit-icon"></i>
+              <span id="submit-text" data-i18n="contact.form_send">Envoyer le message</span>
+            </button>
+          </form>
+
+          <!-- Note about form backend -->
+          <div id="form-note-no-backend" style="margin-top:1rem; padding:0.875rem; background:var(--color-bg-alt); border-radius:0.5rem; font-size:0.8rem; color:var(--color-text-muted); line-height:1.6;" class="hidden">
+            <i class="fa-solid fa-circle-info" style="color:var(--color-blue);"></i>
+            Le formulaire de contact nécessite une configuration backend (Formspree, Supabase ou autre). En attendant, vous pouvez me contacter directement par e-mail.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="padding-block:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
+      <span>&copy; <span id="footer-year"></span> Anis HARMEL. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
+      <div class="footer-bottom-links">
+        <a href="/projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
+        <a href="/admin/"        class="footer-bottom-link">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  utils.initNavbar();
+  utils.initBackToTop();
+  utils.initScrollAnimations();
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  const cfg = window.APP_CONFIG?.site;
+  if (cfg) {
+    if (cfg.email) {
+      const link = document.getElementById('contact-email-link');
+      if (link) { link.href = `mailto:${cfg.email}`; link.textContent = cfg.email; }
+    }
+    if (cfg.linkedin) {
+      const link  = document.getElementById('contact-linkedin-link');
+      const social = document.getElementById('social-linkedin');
+      if (link)   { link.href = cfg.linkedin; link.textContent = cfg.linkedin.replace('https://',''); }
+      if (social)  social.href = cfg.linkedin;
+    }
+    if (cfg.upwork) {
+      const su = document.getElementById('social-upwork');
+      if (su) su.href = cfg.upwork;
+    }
+  }
+
+  // Form setup
+  const cfg2 = window.APP_CONFIG?.features;
+  if (!cfg2?.contactForm) {
+    document.getElementById('form-note-no-backend').classList.remove('hidden');
+  }
+
+  document.getElementById('contact-form').addEventListener('submit', handleFormSubmit);
+});
+
+async function handleFormSubmit(e) {
+  e.preventDefault();
+
+  const name    = document.getElementById('form-name').value.trim();
+  const email   = document.getElementById('form-email').value.trim();
+  const subject = document.getElementById('form-subject').value.trim();
+  const message = document.getElementById('form-message').value.trim();
+
+  if (!name || !email || !message) {
+    utils.showToast('Veuillez remplir tous les champs obligatoires.', 'error');
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    utils.showToast('Adresse e-mail invalide.', 'error');
+    return;
+  }
+
+  const submitBtn  = document.getElementById('form-submit');
+  const submitText = document.getElementById('submit-text');
+  const submitIcon = document.getElementById('submit-icon');
+
+  submitBtn.disabled = true;
+  submitIcon.className = 'fa-solid fa-spinner fa-spin';
+  submitText.setAttribute('data-i18n', 'contact.form_sending');
+  submitText.textContent = i18n.t('contact.form_sending');
+
+  const cfg = window.APP_CONFIG?.features;
+
+  try {
+    if (cfg?.contactForm && cfg?.contactFormUrl) {
+      // Send via Formspree or similar
+      const res = await fetch(cfg.contactFormUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      if (!res.ok) throw new Error('Form submission failed');
+    } else {
+      // No backend – open mailto fallback
+      const mailtoUrl = `mailto:${window.APP_CONFIG?.site?.email || ''}?subject=${encodeURIComponent(subject || 'Contact Portfolio')}&body=${encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\n${message}`)}`;
+      window.location.href = mailtoUrl;
+    }
+
+    document.getElementById('form-success').classList.remove('hidden');
+    document.getElementById('contact-form').reset();
+  } catch (err) {
+    document.getElementById('form-error').classList.remove('hidden');
+  } finally {
+    submitBtn.disabled = false;
+    submitIcon.className = 'fa-solid fa-paper-plane';
+    submitText.textContent = i18n.t('contact.form_send');
+  }
+}
+</script>
+
+</body>
+</html>

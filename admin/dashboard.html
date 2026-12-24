@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord – Admin Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">AH</div>
+        <div>
+          <div class="sidebar-logo-name">Anis HARMEL</div>
+          <div class="sidebar-logo-role">Administration</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Principal</div>
+        <a href="/admin/dashboard.html" class="sidebar-link active">
+          <i class="fa-solid fa-gauge"></i>
+          <span data-i18n="admin.dashboard">Tableau de bord</span>
+        </a>
+        <a href="/admin/projects.html" class="sidebar-link">
+          <i class="fa-solid fa-layer-group"></i>
+          <span data-i18n="admin.manage_projects">Gestion des projets</span>
+        </a>
+        <a href="/admin/documents.html" class="sidebar-link">
+          <i class="fa-solid fa-folder-open"></i>
+          <span data-i18n="admin.manage_docs">Gestion des documents</span>
+        </a>
+      </div>
+
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Paramètres</div>
+        <a href="/admin/settings.html" class="sidebar-link">
+          <i class="fa-solid fa-gear"></i>
+          <span data-i18n="admin.settings">Paramètres</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="/" target="_blank" class="sidebar-view-btn">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span data-i18n="admin.view_site">Voir le portfolio</span>
+      </a>
+      <button class="sidebar-logout" id="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span data-i18n="admin.logout">Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <!-- TOPBAR -->
+    <header class="admin-topbar">
+      <div>
+        <div class="topbar-title" data-i18n="admin.dashboard">Tableau de bord</div>
+        <div class="topbar-breadcrumb">
+          <a href="/admin/dashboard.html">Admin</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span data-i18n="admin.dashboard">Tableau de bord</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="/admin/projects.html" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-plus"></i>
+          <span data-i18n="admin.add_project">Nouveau projet</span>
+        </a>
+        <div class="topbar-user" id="topbar-user">
+          <div class="topbar-avatar" id="user-avatar">A</div>
+          <span class="topbar-user-name" id="user-name">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="admin-content">
+
+      <!-- STATS -->
+      <div class="dashboard-stats" id="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-card-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+          <div>
+            <div class="stat-card-num" id="stat-total">–</div>
+            <div class="stat-card-label" data-i18n="admin.total_projects">Total projets</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon green"><i class="fa-solid fa-circle-check"></i></div>
+          <div>
+            <div class="stat-card-num" id="stat-published">–</div>
+            <div class="stat-card-label" data-i18n="admin.published_projects">Publiés</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon orange"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <div class="stat-card-num" id="stat-draft">–</div>
+            <div class="stat-card-label" data-i18n="admin.draft_projects">Brouillons</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon purple"><i class="fa-solid fa-file"></i></div>
+          <div>
+            <div class="stat-card-num" id="stat-docs">–</div>
+            <div class="stat-card-label" data-i18n="admin.total_documents">Documents</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOT CONFIGURED WARNING -->
+      <div id="not-configured-banner" class="hidden" style="background:#fef3c7; border:1px solid #fde68a; border-radius:0.75rem; padding:1.25rem 1.5rem; margin-bottom:1.5rem; display:flex; align-items:flex-start; gap:1rem;">
+        <i class="fa-solid fa-triangle-exclamation" style="color:#d97706; margin-top:0.1rem; flex-shrink:0;"></i>
+        <div>
+          <div style="font-weight:600; color:#92400e; margin-bottom:0.4rem;">Supabase non configuré</div>
+          <div style="font-size:0.875rem; color:#a16207; line-height:1.5;">
+            L'administration complète (gestion CRUD, upload de fichiers) nécessite une configuration Supabase.
+            Consultez le fichier <code style="background:#fde68a; padding:0.1rem 0.3rem; border-radius:0.25rem;">assets/js/config.js</code>
+            et le guide <code style="background:#fde68a; padding:0.1rem 0.3rem; border-radius:0.25rem;">GUIDE-ADMIN.md</code>.
+            <br>En mode local, le portfolio public fonctionne via <code style="background:#fde68a; padding:0.1rem 0.3rem; border-radius:0.25rem;">data/projects.json</code>.
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:1rem; margin-bottom:2rem;">
+        <a href="/admin/projects.html?action=new" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
+          <div class="stat-card-icon blue"><i class="fa-solid fa-plus"></i></div>
+          <div>
+            <div style="font-weight:600; font-size:0.9rem; color:var(--color-navy);" data-i18n="admin.add_project">Nouveau projet</div>
+            <div style="font-size:0.75rem; color:var(--color-text-muted);">Créer et publier</div>
+          </div>
+        </a>
+        <a href="/admin/documents.html" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
+          <div class="stat-card-icon purple"><i class="fa-solid fa-upload"></i></div>
+          <div>
+            <div style="font-weight:600; font-size:0.9rem; color:var(--color-navy);">Upload fichiers</div>
+            <div style="font-size:0.75rem; color:var(--color-text-muted);">Gérer les documents</div>
+          </div>
+        </a>
+        <a href="/" target="_blank" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
+          <div class="stat-card-icon green"><i class="fa-solid fa-eye"></i></div>
+          <div>
+            <div style="font-weight:600; font-size:0.9rem; color:var(--color-navy);" data-i18n="admin.view_site">Voir le site</div>
+            <div style="font-size:0.75rem; color:var(--color-text-muted);">Portfolio public</div>
+          </div>
+        </a>
+        <a href="/admin/settings.html" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
+          <div class="stat-card-icon orange"><i class="fa-solid fa-gear"></i></div>
+          <div>
+            <div style="font-weight:600; font-size:0.9rem; color:var(--color-navy);" data-i18n="admin.settings">Paramètres</div>
+            <div style="font-size:0.75rem; color:var(--color-text-muted);">Configuration</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- RECENT PROJECTS TABLE -->
+      <div class="admin-table-wrap">
+        <div class="admin-table-header">
+          <div class="admin-table-title" data-i18n="admin.recent_projects">Derniers projets</div>
+          <a href="/admin/projects.html" class="btn btn-secondary btn-sm">
+            <span>Voir tout</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Catégorie</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recent-projects-tbody">
+            <tr>
+              <td colspan="5" style="text-align:center; padding:2rem; color:var(--color-text-muted);">
+                <div class="spinner" style="margin:0 auto 0.5rem;"></div>
+                Chargement...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Auth check
+  const { data: sessionData } = await DB.getSession();
+  const cfg = window.APP_CONFIG?.supabase;
+  const isConfigured = cfg && cfg.url !== 'YOUR_SUPABASE_URL';
+
+  if (isConfigured && !sessionData?.session) {
+    window.location.href = '/admin/';
+    return;
+  }
+
+  if (!isConfigured) {
+    document.getElementById('not-configured-banner').classList.remove('hidden');
+  } else {
+    const user = sessionData.session.user;
+    const initials = (user.email || 'A')[0].toUpperCase();
+    document.getElementById('user-avatar').textContent = initials;
+    document.getElementById('user-name').textContent   = user.email;
+  }
+
+  // Logout
+  document.getElementById('logout-btn').addEventListener('click', async () => {
+    await DB.signOut();
+    window.location.href = '/admin/';
+  });
+
+  // Load stats
+  if (isConfigured) {
+    const stats = await DB.adminGetStats();
+    document.getElementById('stat-total').textContent     = stats.total     || 0;
+    document.getElementById('stat-published').textContent = stats.published || 0;
+    document.getElementById('stat-draft').textContent     = stats.draft     || 0;
+    document.getElementById('stat-docs').textContent      = stats.documents || 0;
+
+    // Load recent projects
+    const { data: projects } = await DB.adminGetProjects({ limit: 10 });
+    renderRecentProjects(projects || []);
+  } else {
+    // Load from local JSON
+    try {
+      const res = await fetch('/data/projects.json');
+      const projects = await res.json();
+      document.getElementById('stat-total').textContent     = projects.length;
+      document.getElementById('stat-published').textContent = projects.filter(p => p.status === 'published').length;
+      document.getElementById('stat-draft').textContent     = projects.filter(p => p.status === 'draft').length;
+      document.getElementById('stat-docs').textContent      = '–';
+      renderRecentProjects(projects.slice(0, 10));
+    } catch (e) {
+      document.getElementById('recent-projects-tbody').innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--color-text-muted);">Impossible de charger les projets.</td></tr>';
+    }
+  }
+});
+
+function renderRecentProjects(projects) {
+  const tbody = document.getElementById('recent-projects-tbody');
+  if (!projects.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--color-text-muted);">Aucun projet.</td></tr>';
+    return;
+  }
+
+  const catMap = {
+    onas: 'Projets ONAS', websig: 'Web SIG', qgis: 'QGIS',
+    freelance: 'Freelance', sig_pro: 'SIG Pro', hydraulic: 'Hydraulique',
+    cartography: 'Cartographie', personal: 'Personnel',
+  };
+
+  tbody.innerHTML = projects.map(p => {
+    const title  = p.title_fr || p.title_en || 'Sans titre';
+    const cat    = catMap[p.category] || p.category || '–';
+    const status = p.status === 'published'
+      ? '<span class="status-badge status-published">Publié</span>'
+      : p.status === 'draft'
+      ? '<span class="status-badge status-draft">Brouillon</span>'
+      : '<span class="status-badge status-archived">Archivé</span>';
+    const date   = p.date || p.updated_at ? (p.date || new Date(p.updated_at).toLocaleDateString('fr-FR')) : '–';
+
+    return `<tr>
+      <td style="font-weight:500; max-width:280px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${title}">${title}</td>
+      <td>${cat}</td>
+      <td>${status}</td>
+      <td style="color:var(--color-text-muted);">${date}</td>
+      <td>
+        <div style="display:flex; gap:0.4rem;">
+          <a href="/project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir">
+            <i class="fa-solid fa-eye"></i>
+          </a>
+          <a href="/admin/project-form.html?id=${p.id || p.slug}" class="btn btn-secondary btn-sm btn-icon" title="Modifier">
+            <i class="fa-solid fa-pen"></i>
+          </a>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+</script>
+
+</body>
+</html>

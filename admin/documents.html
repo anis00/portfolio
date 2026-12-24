@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents – Admin Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">AH</div>
+        <div><div class="sidebar-logo-name">Anis HARMEL</div><div class="sidebar-logo-role">Administration</div></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Principal</div>
+        <a href="/admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
+        <a href="/admin/projects.html"  class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span>Projets</span></a>
+        <a href="/admin/documents.html" class="sidebar-link active"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank" class="sidebar-view-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Voir le portfolio</span></a>
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Déconnexion</span></button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <div class="topbar-title">Gestion des documents</div>
+        <div class="topbar-breadcrumb">
+          <a href="/admin/dashboard.html">Admin</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Documents</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+
+      <div id="not-configured-msg" class="hidden" style="background:#fef3c7;border:1px solid #fde68a;border-radius:0.75rem;padding:1.25rem 1.5rem;margin-bottom:1.5rem;font-size:0.875rem;color:#92400e;line-height:1.6;">
+        <i class="fa-solid fa-triangle-exclamation" style="color:#d97706;"></i>
+        <strong>Supabase non configuré.</strong> La gestion des documents nécessite Supabase Storage.
+        <br>En mode local, placez vos fichiers dans <code>/public/projects/[slug]/documents/</code>
+        et référencez-les dans <code>data/projects.json</code>.
+        <br><strong>Structure recommandée :</strong>
+        <pre style="margin-top:0.5rem;padding:0.75rem;background:rgba(0,0,0,0.05);border-radius:0.5rem;font-size:0.8rem;overflow:auto;">public/
+  projects/
+    [slug-projet]/
+      images/        ← Images et galerie
+      documents/     ← Rapports PDF, DOCX...
+      data/          ← SHP, GPKG, GeoJSON, CSV...
+      maps/          ← Cartes et plans
+      code/          ← Scripts Python, SQL...
+</pre>
+      </div>
+
+      <!-- SELECT PROJECT -->
+      <div style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;gap:1rem;align-items:center;">
+        <label style="font-size:0.875rem;font-weight:500;white-space:nowrap;">Projet :</label>
+        <select id="project-select" class="form-select" style="flex:1;max-width:400px;height:38px;">
+          <option value="">– Sélectionner un projet –</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="load-docs-btn">
+          <i class="fa-solid fa-folder-open"></i> Charger les documents
+        </button>
+      </div>
+
+      <!-- UPLOAD ZONE -->
+      <div id="upload-section" class="hidden">
+        <div class="upload-zone" id="upload-zone" style="margin-bottom:1.5rem;">
+          <div class="upload-zone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <div class="upload-zone-title">Glissez-déposez vos fichiers ici</div>
+          <div class="upload-zone-hint">ou <span onclick="document.getElementById('file-input').click()">parcourir</span></div>
+          <input type="file" id="file-input" multiple style="display:none;"
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.7z,.shp,.gpkg,.geojson,.kml,.kmz,.csv,.qgz,.qgs,.py,.html,.txt,.png,.jpg,.jpeg">
+        </div>
+        <div class="upload-progress-list" id="upload-progress-list"></div>
+      </div>
+
+      <!-- DOCUMENTS LIST -->
+      <div class="doc-manager" id="doc-manager">
+        <div class="doc-manager-toolbar">
+          <div style="font-weight:600;font-size:0.95rem;" id="doc-count">Documents</div>
+          <div style="display:flex;gap:0.5rem;">
+            <select id="cat-filter" class="form-select" style="height:34px;font-size:0.8rem;">
+              <option value="all">Toutes catégories</option>
+              <option value="reports">Rapports</option>
+              <option value="geodata">Données géo</option>
+              <option value="maps">Cartes</option>
+              <option value="apps">Applications</option>
+              <option value="code">Code source</option>
+              <option value="other">Autres</option>
+            </select>
+          </div>
+        </div>
+        <div id="docs-list">
+          <div style="text-align:center;padding:3rem;color:var(--color-text-muted);">
+            <i class="fa-solid fa-folder-open" style="font-size:2rem;margin-bottom:0.5rem;display:block;opacity:0.3;"></i>
+            Sélectionnez un projet pour gérer ses documents.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EDIT DOCUMENT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Modifier le document</div>
+      <button class="modal-close" onclick="closeEditModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-doc-id">
+      <div class="form-group">
+        <label class="form-label">Nom du fichier</label>
+        <input type="text" id="edit-doc-name" class="form-input">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <input type="text" id="edit-doc-desc" class="form-input" placeholder="Description courte...">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Catégorie</label>
+          <select id="edit-doc-cat" class="form-select">
+            <option value="reports">Rapports et documents</option>
+            <option value="geodata">Données géographiques</option>
+            <option value="maps">Cartes et plans</option>
+            <option value="apps">Applications et démos</option>
+            <option value="code">Code source et scripts</option>
+            <option value="other">Autres</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Visibilité</label>
+          <select id="edit-doc-vis" class="form-select">
+            <option value="public">Public</option>
+            <option value="private">Privé</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeEditModal()">Annuler</button>
+      <button class="btn btn-primary" id="save-doc-btn">
+        <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+let selectedProjectId = null;
+let documents = [];
+
+const isConfigured = (() => {
+  const cfg = window.APP_CONFIG?.supabase;
+  return cfg && cfg.url !== 'YOUR_SUPABASE_URL';
+})();
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (isConfigured) {
+    const { data } = await DB.getSession();
+    if (!data?.session) { window.location.href = '/admin/'; return; }
+  } else {
+    document.getElementById('not-configured-msg').classList.remove('hidden');
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', async () => {
+    await DB.signOut(); window.location.href = '/admin/';
+  });
+
+  document.getElementById('load-docs-btn').addEventListener('click', loadDocuments);
+  document.getElementById('cat-filter').addEventListener('change', filterDocuments);
+
+  await loadProjectList();
+  setupUpload();
+});
+
+async function loadProjectList() {
+  const select = document.getElementById('project-select');
+  try {
+    let projects;
+    if (isConfigured) {
+      const { data } = await DB.adminGetProjects({ limit: 200 });
+      projects = data || [];
+    } else {
+      const res = await fetch('/data/projects.json');
+      projects = await res.json();
+    }
+    select.innerHTML = '<option value="">– Sélectionner un projet –</option>' +
+      projects.map(p => `<option value="${p.id||p.slug}">${p.title_fr||p.title_en||p.slug}</option>`).join('');
+  } catch (e) {}
+}
+
+async function loadDocuments() {
+  const select = document.getElementById('project-select');
+  selectedProjectId = select.value;
+  if (!selectedProjectId) return;
+
+  if (!isConfigured) {
+    try {
+      const res = await fetch('/data/projects.json');
+      const all = await res.json();
+      const proj = all.find(p => (p.id||p.slug) === selectedProjectId);
+      documents = proj?.documents || [];
+      renderDocuments();
+      document.getElementById('upload-section').classList.remove('hidden');
+    } catch (e) {}
+    return;
+  }
+
+  const { data, error } = await DB.adminGetDocuments(selectedProjectId);
+  if (error) { utils.showToast('Erreur lors du chargement.', 'error'); return; }
+  documents = data || [];
+  renderDocuments();
+  document.getElementById('upload-section').classList.remove('hidden');
+}
+
+function filterDocuments() {
+  renderDocuments(document.getElementById('cat-filter').value);
+}
+
+function renderDocuments(catFilter = 'all') {
+  const filtered = catFilter === 'all' ? documents : documents.filter(d => d.category === catFilter);
+  document.getElementById('doc-count').textContent = `${filtered.length} document(s)`;
+
+  if (!filtered.length) {
+    document.getElementById('docs-list').innerHTML =
+      '<div style="text-align:center;padding:2.5rem;color:var(--color-text-muted);">Aucun document.</div>';
+    return;
+  }
+
+  const catLabels = { reports:'Rapports', geodata:'Données géo', maps:'Cartes', apps:'Applications', code:'Code', other:'Autres' };
+
+  document.getElementById('docs-list').innerHTML = filtered.map(doc => {
+    const { icon, cls } = utils.getFileIcon(doc.name||doc.file_name||'');
+    const name   = doc.name || doc.file_name || 'Document';
+    const cat    = catLabels[doc.category] || doc.category || '–';
+    const size   = doc.size ? utils.formatFileSize(doc.size) : '–';
+    const vis    = doc.visibility === 'public' ? '<span style="color:#16a34a;font-size:0.75rem;"><i class="fa-solid fa-eye"></i> Public</span>' : '<span style="color:#d97706;font-size:0.75rem;"><i class="fa-solid fa-eye-slash"></i> Privé</span>';
+
+    return `<div class="doc-row">
+      <div class="doc-row-icon ${cls}"><i class="fa-solid ${icon}"></i></div>
+      <div class="doc-row-info">
+        <div class="doc-row-name">${name}</div>
+        <div class="doc-row-meta">${cat} · ${size} · ${vis}</div>
+      </div>
+      <div class="doc-row-actions">
+        ${doc.url||doc.file_url ? `<a href="${doc.url||doc.file_url}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir"><i class="fa-solid fa-eye"></i></a>` : ''}
+        ${isConfigured ? `<button onclick="openEditModal('${doc.id}')" class="btn btn-secondary btn-sm btn-icon" title="Modifier"><i class="fa-solid fa-pen"></i></button>` : ''}
+        ${isConfigured ? `<button onclick="deleteDoc('${doc.id}')" class="btn btn-danger btn-sm btn-icon" title="Supprimer"><i class="fa-solid fa-trash"></i></button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openEditModal(docId) {
+  const doc = documents.find(d => d.id === docId);
+  if (!doc) return;
+  document.getElementById('edit-doc-id').value  = docId;
+  document.getElementById('edit-doc-name').value = doc.name || doc.file_name || '';
+  document.getElementById('edit-doc-desc').value = doc.description || '';
+  document.getElementById('edit-doc-cat').value  = doc.category || 'other';
+  document.getElementById('edit-doc-vis').value  = doc.visibility || 'public';
+  document.getElementById('edit-modal').classList.add('open');
+  document.getElementById('save-doc-btn').onclick = saveDocEdit;
+}
+
+function closeEditModal() { document.getElementById('edit-modal').classList.remove('open'); }
+
+async function saveDocEdit() {
+  const id = document.getElementById('edit-doc-id').value;
+  const { error } = await DB.adminSaveDocument({
+    id,
+    name:        document.getElementById('edit-doc-name').value,
+    description: document.getElementById('edit-doc-desc').value,
+    category:    document.getElementById('edit-doc-cat').value,
+    visibility:  document.getElementById('edit-doc-vis').value,
+  });
+  closeEditModal();
+  if (error) { utils.showToast('Erreur lors de la sauvegarde.', 'error'); return; }
+  utils.showToast('Document mis à jour.', 'success');
+  await loadDocuments();
+}
+
+async function deleteDoc(docId) {
+  if (!confirm('Supprimer ce document ?')) return;
+  const { error } = await DB.adminDeleteDocument(docId);
+  if (error) { utils.showToast('Erreur lors de la suppression.', 'error'); return; }
+  utils.showToast('Document supprimé.', 'success');
+  await loadDocuments();
+}
+
+function setupUpload() {
+  const zone = document.getElementById('upload-zone');
+  const fi   = document.getElementById('file-input');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('drag-over'); handleFiles(e.dataTransfer.files); });
+  fi.addEventListener('change', () => handleFiles(fi.files));
+}
+
+function handleFiles(files) {
+  if (!isConfigured) { utils.showToast('Supabase non configuré. Placez les fichiers dans /public/projects/', 'info', 5000); return; }
+  if (!selectedProjectId) { utils.showToast('Sélectionnez d\'abord un projet.', 'error'); return; }
+  Array.from(files).forEach(f => uploadFile(f));
+}
+
+async function uploadFile(file) {
+  const list   = document.getElementById('upload-progress-list');
+  const itemId = `up-${Date.now()}`;
+  const { icon } = utils.getFileIcon(file.name);
+  list.insertAdjacentHTML('beforeend', `
+    <div class="upload-progress-item" id="${itemId}">
+      <div class="upload-file-icon"><i class="fa-solid ${icon}"></i></div>
+      <div class="upload-file-info">
+        <div class="upload-file-name">${file.name}</div>
+        <div class="upload-progress-bar-wrap"><div class="upload-progress-bar" style="width:30%;" id="${itemId}-bar"></div></div>
+      </div>
+      <span class="upload-file-pct" id="${itemId}-pct">…</span>
+    </div>`);
+
+  try {
+    const path = `projects/${selectedProjectId}/${Date.now()}-${file.name}`;
+    const { error } = await DB.uploadFile(file, 'documents', path);
+    if (error) throw error;
+    document.getElementById(`${itemId}-bar`).style.width = '100%';
+    document.getElementById(`${itemId}-pct`).textContent = '✓';
+    const url = await DB.getFileUrl('documents', path);
+    await DB.adminSaveDocument({
+      project_id: selectedProjectId,
+      name: file.name, file_url: url,
+      type: file.name.split('.').pop().toUpperCase(),
+      size: file.size, category: 'other', visibility: 'public',
+      date: new Date().toISOString().split('T')[0],
+    });
+    utils.showToast(`${file.name} uploadé.`, 'success');
+    await loadDocuments();
+  } catch (e) {
+    document.getElementById(`${itemId}-pct`).textContent = '✗';
+    utils.showToast(`Erreur : ${file.name}`, 'error');
+  }
+}
+</script>
+
+</body>
+</html>

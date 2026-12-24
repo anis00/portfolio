@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anis HARMEL – Expert SIG & Géomatique</title>
+  <meta name="description" content="Portfolio professionnel d'Anis HARMEL, ingénieur expert SIG, géomatique et hydraulique. 17+ ans d'expérience en QGIS, PostGIS, Web SIG et réseaux d'assainissement.">
+  <meta name="keywords" content="SIG, GIS, géomatique, QGIS, PostGIS, hydraulique, assainissement, Tunisie, freelance">
+  <meta name="author" content="Anis HARMEL">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Anis HARMEL – Expert SIG & Géomatique">
+  <meta property="og:description" content="Ingénieur en génie civil spécialisé en SIG, géomatique et hydraulique. 17+ ans d'expérience.">
+  <meta property="og:url"         content="https://anis00.github.io/anis.harmel-projets/">
+  <meta property="og:image"       content="/assets/images/og-image.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Anis HARMEL – Expert SIG & Géomatique">
+  <meta name="twitter:description" content="Ingénieur expert SIG, géomatique et hydraulique.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://anis00.github.io/anis.harmel-projets/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="nav-logo">AH</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Anis HARMEL</span>
+        <span class="nav-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="/"            class="nav-link active" data-page="home"     data-i18n="nav.home">Accueil</a>
+      <a href="/about.html"  class="nav-link"        data-page="about"    data-i18n="nav.about">À propos</a>
+      <a href="/projects.html" class="nav-link"      data-page="projects" data-i18n="nav.projects">Projets</a>
+      <a href="/services.html" class="nav-link"      data-page="services" data-i18n="nav.services">Services</a>
+      <a href="/contact.html"  class="nav-link"      data-page="contact"  data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+      </div>
+      <a href="/contact.html" class="btn btn-primary btn-sm" data-i18n="nav.contact">Contact</a>
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="nav-mobile" id="nav-mobile">
+  <a href="/"            class="nav-link" data-i18n="nav.home">Accueil</a>
+  <a href="/about.html"  class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <div class="nav-mobile-actions">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+      <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span data-i18n="hero.eyebrow">Expert SIG & Géomatique</span>
+      </div>
+
+      <h1 class="hero-name">Anis HARMEL</h1>
+      <p class="hero-title" data-i18n="hero.subtitle">Water, Sanitation & Geospatial Solutions</p>
+      <p class="hero-subtitle">ONAS Tunisia · International Freelance</p>
+
+      <p class="hero-description" data-i18n="hero.description">
+        Ingénieur en génie civil, spécialisé en hydraulique, environnement et géomatique. 17+ ans d'expérience dans les systèmes d'information géographique.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/projects.html" class="btn btn-white btn-lg" data-i18n="hero.cta_projects">
+          <i class="fa-solid fa-layer-group"></i>
+          Découvrir mes projets
+        </a>
+        <a href="#" class="btn btn-outline-white btn-lg" id="cv-download-btn" data-i18n="hero.cta_cv">
+          <i class="fa-solid fa-file-arrow-down"></i>
+          Télécharger mon CV
+        </a>
+      </div>
+
+      <div class="hero-badges">
+        <span class="hero-badge"><i class="fa-solid fa-check"></i> <span data-i18n="hero.badge_qgis">QGIS / PyQGIS</span></span>
+        <span class="hero-badge"><i class="fa-solid fa-check"></i> <span data-i18n="hero.badge_postgis">PostgreSQL & PostGIS</span></span>
+        <span class="hero-badge"><i class="fa-solid fa-check"></i> <span data-i18n="hero.badge_websig">Web SIG</span></span>
+        <span class="hero-badge"><i class="fa-solid fa-check"></i> <span data-i18n="hero.badge_freelance">Missions internationales</span></span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-wrap" id="hero-photo-wrap">
+        <!-- Photo will be shown if available -->
+        <div class="hero-photo-placeholder">
+          <i class="fa-solid fa-user"></i>
+          <span>Anis HARMEL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS SECTION
+     ============================================================ -->
+<section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <div class="stat-number"><span id="stat-exp">17</span><span>+</span></div>
+        <div class="stat-label" data-i18n="stats.experience">Années d'expérience</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-1">
+        <div class="stat-number"><span id="stat-proj">50</span><span>+</span></div>
+        <div class="stat-label" data-i18n="stats.projects">Projets réalisés</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-2">
+        <div class="stat-number"><span id="stat-tech">15</span><span>+</span></div>
+        <div class="stat-label" data-i18n="stats.technologies">Technologies maîtrisées</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-3">
+        <div class="stat-number"><span id="stat-dom">6</span></div>
+        <div class="stat-label" data-i18n="stats.domains">Domaines d'intervention</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERTISE SECTION
+     ============================================================ -->
+<section class="section" id="expertise">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" data-i18n="expertise.eyebrow">Spécialisations</div>
+      <h2 class="section-title" data-i18n="expertise.title">Domaines d'expertise</h2>
+      <p class="section-description" data-i18n="expertise.description">
+        Une expertise technique approfondie dans les domaines du SIG, de la géomatique et des infrastructures hydrauliques.
+      </p>
+    </div>
+
+    <div class="expertise-grid">
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i class="fa-solid fa-map"></i></div>
+        <h3 class="expertise-title" data-i18n="expertise.gis_title">Systèmes d'Information Géographique</h3>
+        <p class="expertise-desc" data-i18n="expertise.gis_desc">
+          Conception, administration et exploitation de bases de données spatiales.
+        </p>
+        <div class="expertise-tags">
+          <span class="badge badge-green">QGIS</span>
+          <span class="badge badge-blue">PostGIS</span>
+          <span class="badge badge-blue">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="expertise-card fade-in fade-in-delay-1">
+        <div class="expertise-icon"><i class="fa-solid fa-globe"></i></div>
+        <h3 class="expertise-title" data-i18n="expertise.websig_title">Applications Web SIG</h3>
+        <p class="expertise-desc" data-i18n="expertise.websig_desc">
+          Développement d'applications cartographiques interactives.
+        </p>
+        <div class="expertise-tags">
+          <span class="badge badge-green">Leaflet</span>
+          <span class="badge badge-orange">GeoServer</span>
+          <span class="badge badge-orange">Lizmap</span>
+        </div>
+      </div>
+
+      <div class="expertise-card fade-in fade-in-delay-2">
+        <div class="expertise-icon"><i class="fa-solid fa-code"></i></div>
+        <h3 class="expertise-title" data-i18n="expertise.dev_title">Développement QGIS & Python</h3>
+        <p class="expertise-desc" data-i18n="expertise.dev_desc">
+          Création de plugins QGIS et automatisation des traitements SIG.
+        </p>
+        <div class="expertise-tags">
+          <span class="badge badge-blue">PyQGIS</span>
+          <span class="badge badge-blue">Python</span>
+          <span class="badge badge-green">QGIS</span>
+        </div>
+      </div>
+
+      <div class="expertise-card fade-in">
+        <div class="expertise-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+        <h3 class="expertise-title" data-i18n="expertise.mobile_title">SIG Mobile & Collecte terrain</h3>
+        <p class="expertise-desc" data-i18n="expertise.mobile_desc">
+          Solutions mobiles avec QField pour la collecte de données terrain.
+        </p>
+        <div class="expertise-tags">
+          <span class="badge badge-teal">QField</span>
+          <span class="badge badge-green">QGIS</span>
+        </div>
+      </div>
+
+      <div class="expertise-card fade-in fade-in-delay-1">
+        <div class="expertise-icon"><i class="fa-solid fa-network-wired"></i></div>
+        <h3 class="expertise-title" data-i18n="expertise.network_title">Cartographie des réseaux</h3>
+        <p class="expertise-desc" data-i18n="expertise.network_desc">
+          Inventaire, cartographie et gestion des réseaux d'eau et d'assainissement.
+        </p>
+        <div class="expertise-tags">
+          <span class="badge badge-navy">ONAS</span>
+          <span class="badge badge-blue">PostGIS</span>
+        </div>
+      </div>
+
+      <div class="expertise-card fade-in fade-in-delay-2">
+        <div class="expertise-icon"><i class="fa-solid fa-water"></i></div>
+        <h3 class="expertise-title" data-i18n="expertise.hydraulic_title">Hydraulique & Aménagement</h3>
+        <p class="expertise-desc" data-i18n="expertise.hydraulic_desc">
+          Études hydrauliques, conception d'infrastructures et aménagement.
+        </p>
+        <div class="expertise-tags">
+          <span class="badge badge-navy">HEC-RAS</span>
+          <span class="badge badge-green">QGIS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED PROJECTS
+     ============================================================ -->
+<section class="section section-alt" id="featured-projects">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" data-i18n="projects.eyebrow">Portfolio</div>
+      <h2 class="section-title" data-i18n="projects.title">Projets réalisés</h2>
+      <p class="section-description" data-i18n="projects.description">
+        Une sélection de projets techniques illustrant mon expertise.
+      </p>
+    </div>
+
+    <div class="projects-grid" id="featured-projects-grid">
+      <!-- Loaded dynamically -->
+      <div class="project-card">
+        <div class="project-card-image">
+          <div class="project-card-image-placeholder"><i class="fa-solid fa-map-location-dot"></i></div>
+        </div>
+        <div class="project-card-body">
+          <div class="skeleton" style="height:1.2rem; width:70%; margin-bottom:0.75rem;"></div>
+          <div class="skeleton" style="height:0.875rem; width:100%; margin-bottom:0.5rem;"></div>
+          <div class="skeleton" style="height:0.875rem; width:80%;"></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-card-image">
+          <div class="project-card-image-placeholder"><i class="fa-solid fa-globe"></i></div>
+        </div>
+        <div class="project-card-body">
+          <div class="skeleton" style="height:1.2rem; width:60%; margin-bottom:0.75rem;"></div>
+          <div class="skeleton" style="height:0.875rem; width:100%; margin-bottom:0.5rem;"></div>
+          <div class="skeleton" style="height:0.875rem; width:75%;"></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-card-image">
+          <div class="project-card-image-placeholder"><i class="fa-solid fa-code"></i></div>
+        </div>
+        <div class="project-card-body">
+          <div class="skeleton" style="height:1.2rem; width:80%; margin-bottom:0.75rem;"></div>
+          <div class="skeleton" style="height:0.875rem; width:100%; margin-bottom:0.5rem;"></div>
+          <div class="skeleton" style="height:0.875rem; width:65%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8 fade-in">
+      <a href="/projects.html" class="btn btn-primary btn-lg" data-i18n="projects.view_all">
+        <i class="fa-solid fa-layer-group"></i>
+        Voir tous les projets
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES PREVIEW (DARK)
+     ============================================================ -->
+<section class="section section-dark" id="services-preview">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow" style="color: var(--color-accent);" data-i18n="services.eyebrow">Prestations</div>
+      <h2 class="section-title" data-i18n="services.title">Services professionnels</h2>
+      <p class="section-description" data-i18n="services.description">
+        Des services géospatials complets pour vos projets de cartographie, d'analyse spatiale et d'infrastructure.
+      </p>
+    </div>
+
+    <div class="services-preview-grid">
+      <div class="service-mini-card fade-in">
+        <div class="service-mini-icon"><i class="fa-solid fa-database"></i></div>
+        <div class="service-mini-title">GIS Database Design</div>
+        <div class="service-mini-desc">PostgreSQL/PostGIS – Modélisation et administration de bases de données spatiales.</div>
+      </div>
+      <div class="service-mini-card fade-in fade-in-delay-1">
+        <div class="service-mini-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="service-mini-title">QGIS / PyQGIS Dev</div>
+        <div class="service-mini-desc">Plugins QGIS, automatisation et workflows personnalisés Python.</div>
+      </div>
+      <div class="service-mini-card fade-in fade-in-delay-2">
+        <div class="service-mini-icon"><i class="fa-solid fa-globe"></i></div>
+        <div class="service-mini-title">Web GIS Applications</div>
+        <div class="service-mini-desc">Leaflet, OpenLayers, GeoServer, Lizmap – Applications cartographiques web.</div>
+      </div>
+      <div class="service-mini-card fade-in fade-in-delay-3">
+        <div class="service-mini-icon"><i class="fa-solid fa-network-wired"></i></div>
+        <div class="service-mini-title">Utility Network Mapping</div>
+        <div class="service-mini-desc">Cartographie et SIG des réseaux d'eau potable et d'assainissement.</div>
+      </div>
+      <div class="service-mini-card fade-in">
+        <div class="service-mini-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+        <div class="service-mini-title">Spatial Data Analysis</div>
+        <div class="service-mini-desc">Analyse spatiale avancée, traitements raster/vecteur et cartes thématiques.</div>
+      </div>
+      <div class="service-mini-card fade-in fade-in-delay-1">
+        <div class="service-mini-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+        <div class="service-mini-title">Mobile GIS Solutions</div>
+        <div class="service-mini-desc">QField – Solutions mobiles pour la collecte de données terrain.</div>
+      </div>
+      <div class="service-mini-card fade-in fade-in-delay-2">
+        <div class="service-mini-icon"><i class="fa-solid fa-robot"></i></div>
+        <div class="service-mini-title">GIS Automation</div>
+        <div class="service-mini-desc">Scripts Python et pipelines d'automatisation des processus SIG.</div>
+      </div>
+      <div class="service-mini-card fade-in fade-in-delay-3">
+        <div class="service-mini-icon"><i class="fa-solid fa-water"></i></div>
+        <div class="service-mini-title">Hydraulic Planning</div>
+        <div class="service-mini-desc">Études hydrauliques, bassins versants et aménagement territorial.</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8 fade-in">
+      <a href="/services.html" class="btn btn-outline-white btn-lg" data-i18n="services.cta">
+        Voir tous les services
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA SECTION
+     ============================================================ -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="cta-title" data-i18n="contact.info_title">Travaillons ensemble</h2>
+    <p class="cta-desc" data-i18n="contact.info_desc">
+      Disponible pour des missions freelance, des collaborations techniques et des projets à l'international.
+    </p>
+    <div class="cta-actions">
+      <a href="/contact.html" class="btn btn-white btn-lg">
+        <i class="fa-solid fa-envelope"></i>
+        <span data-i18n="contact.form_send">Me contacter</span>
+      </a>
+      <a href="/projects.html" class="btn btn-outline-white btn-lg" data-i18n="projects.view_all">
+        <i class="fa-solid fa-layer-group"></i>
+        Mes projets
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Anis HARMEL</div>
+        <div class="footer-brand-title" data-i18n="hero.eyebrow">Expert SIG & Géomatique</div>
+        <p class="footer-desc" data-i18n="footer.desc">
+          Expert SIG & Géomatique. Spécialisé en hydraulique, environnement et développement d'applications géospatiales.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link" id="footer-linkedin" aria-label="LinkedIn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/anis00" class="social-link" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="#" class="social-link" id="footer-upwork" aria-label="Upwork" title="Upwork">
+            <i class="fa-solid fa-briefcase"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title" data-i18n="footer.links_title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="/"              class="footer-link" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="/about.html"    class="footer-link" data-i18n="nav.about">À propos</a></li>
+          <li><a href="/projects.html" class="footer-link" data-i18n="nav.projects">Projets</a></li>
+          <li><a href="/services.html" class="footer-link" data-i18n="nav.services">Services</a></li>
+          <li><a href="/contact.html"  class="footer-link" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title" data-i18n="footer.services_title">Services</div>
+        <ul class="footer-links">
+          <li><a href="/services.html" class="footer-link">GIS Database Design</a></li>
+          <li><a href="/services.html" class="footer-link">QGIS / PyQGIS Dev</a></li>
+          <li><a href="/services.html" class="footer-link">Web GIS Applications</a></li>
+          <li><a href="/services.html" class="footer-link">Network Mapping</a></li>
+          <li><a href="/services.html" class="footer-link">Spatial Analysis</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title" data-i18n="footer.contact_title">Contact</div>
+        <ul class="footer-links">
+          <li>
+            <a href="#" class="footer-link" id="footer-email">
+              <i class="fa-solid fa-envelope"></i>
+              <span id="footer-email-text">Email</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="footer-link" id="footer-linkedin-2">
+              <i class="fa-brands fa-linkedin-in"></i>
+              LinkedIn
+            </a>
+          </li>
+          <li class="footer-link" style="cursor:default;">
+            <i class="fa-solid fa-location-dot"></i>
+            <span data-i18n="contact.location_value">Tunis, Tunisie</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        &copy; <span id="footer-year"></span> Anis HARMEL.
+        <span data-i18n="footer.rights">Tous droits réservés.</span>
+      </span>
+      <div class="footer-bottom-links">
+        <a href="/admin/" class="footer-bottom-link">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-to-top" id="back-to-top" aria-label="Retour en haut">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Init UI
+  utils.initNavbar();
+  utils.initBackToTop();
+  utils.initScrollAnimations();
+
+  // Set footer year
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+  // Set contact links from config
+  const cfg = window.APP_CONFIG?.site;
+  if (cfg) {
+    const emailEl = document.getElementById('footer-email');
+    if (emailEl && cfg.email) {
+      emailEl.href = `mailto:${cfg.email}`;
+      document.getElementById('footer-email-text').textContent = cfg.email;
+    }
+    if (cfg.linkedin) {
+      document.querySelectorAll('#footer-linkedin, #footer-linkedin-2').forEach(el => el.href = cfg.linkedin);
+    }
+    if (cfg.upwork) {
+      const upEl = document.getElementById('footer-upwork');
+      if (upEl) upEl.href = cfg.upwork;
+    }
+    if (cfg.cvUrl) {
+      const cvBtn = document.getElementById('cv-download-btn');
+      if (cvBtn) { cvBtn.href = cfg.cvUrl; cvBtn.setAttribute('download', ''); }
+    }
+  }
+
+  // Check for profile photo
+  const photoWrap = document.getElementById('hero-photo-wrap');
+  if (photoWrap) {
+    const img = new Image();
+    img.src = '/assets/images/anis-harmel.jpg';
+    img.onload = () => {
+      photoWrap.innerHTML = `<img src="/assets/images/anis-harmel.jpg" alt="Anis HARMEL" loading="lazy">`;
+    };
+  }
+
+  // Animate stats when visible
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        utils.animateCounter(document.getElementById('stat-exp'),  17, 1200);
+        utils.animateCounter(document.getElementById('stat-proj'), 50, 1400);
+        utils.animateCounter(document.getElementById('stat-tech'), 15, 1000);
+        utils.animateCounter(document.getElementById('stat-dom'),   6,  800);
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsSection = document.getElementById('stats');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  // Load featured projects
+  await loadFeaturedProjects();
+});
+
+async function loadFeaturedProjects() {
+  const grid = document.getElementById('featured-projects-grid');
+  if (!grid) return;
+
+  try {
+    const { data: projects } = await DB.getProjects({ limit: 3 });
+    if (!projects || projects.length === 0) return;
+
+    const lang = i18n.lang || 'fr';
+    grid.innerHTML = projects.slice(0, 3).map(p => renderProjectCard(p, lang)).join('');
+    utils.initScrollAnimations();
+  } catch (e) {
+    console.error('Failed to load projects:', e);
+  }
+}
+
+function renderProjectCard(p, lang) {
+  const title = utils.getProjectField(p, 'title', lang);
+  const desc  = utils.getProjectField(p, 'description', lang);
+  const catMap = {
+    onas: ['badge-blue', 'Projets ONAS'],
+    websig: ['badge-green', 'Web SIG'],
+    qgis: ['badge-purple', 'QGIS'],
+    freelance: ['badge-orange', 'Freelance'],
+    sig_pro: ['badge-navy', 'SIG Pro'],
+    hydraulic: ['badge-teal', 'Hydraulique'],
+    cartography: ['badge-gray', 'Cartographie'],
+    personal: ['badge-gray', 'Personnel'],
+  };
+  const [badgeCls, catLabel] = catMap[p.category] || ['badge-gray', p.category];
+
+  const techBadges = (p.technologies || []).slice(0, 3).map(t => utils.techBadge(t)).join('');
+
+  const imgHtml = p.cover_image
+    ? `<img src="${p.cover_image}" alt="${title}" loading="lazy">`
+    : `<div class="project-card-image-placeholder"><i class="fa-solid fa-map-location-dot"></i></div>`;
+
+  const viewLabel = i18n.t('projects.view_project');
+
+  return `
+    <article class="project-card fade-in" onclick="location.href='/project/?slug=${p.slug}'">
+      <div class="project-card-image">
+        ${imgHtml}
+        <div class="project-card-category">
+          <span class="badge ${badgeCls}">${catLabel}</span>
+        </div>
+      </div>
+      <div class="project-card-body">
+        <h3 class="project-card-title">${title}</h3>
+        <p class="project-card-desc">${desc}</p>
+        <div class="project-card-meta">
+          ${p.location ? `<span class="project-card-meta-item"><i class="fa-solid fa-location-dot"></i> ${p.location}</span>` : ''}
+          ${p.date ? `<span class="project-card-meta-item"><i class="fa-regular fa-calendar"></i> ${p.date}</span>` : ''}
+        </div>
+        <div class="project-card-tags">${techBadges}</div>
+      </div>
+      <div class="project-card-footer">
+        <a href="/project/?slug=${p.slug}" class="project-card-link">
+          ${viewLabel} <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </article>
+  `;
+}
+
+// Re-render on language change
+document.addEventListener('langchange', async () => {
+  await loadFeaturedProjects();
+});
+</script>
+
+</body>
+</html>

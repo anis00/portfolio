@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page introuvable – Anis HARMEL</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="nav-brand">
+      <div class="nav-logo">AH</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">Anis HARMEL</span>
+        <span class="nav-brand-title">Expert SIG & Géomatique</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
+        <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-404">
+  <div>
+    <div class="page-404-code">404</div>
+    <h1 class="page-404-title" data-i18n="page_404.title">Page introuvable</h1>
+    <p class="page-404-desc" data-i18n="page_404.desc">La page que vous recherchez n'existe pas ou a été déplacée.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="/" class="btn btn-white btn-lg" data-i18n="page_404.back_home">
+        <i class="fa-solid fa-house"></i>
+        Retour à l'accueil
+      </a>
+      <a href="/projects.html" class="btn btn-outline-white btn-lg" data-i18n="page_404.back_projects">
+        <i class="fa-solid fa-layer-group"></i>
+        Voir les projets
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const navbar = document.querySelector('.navbar');
+  if (navbar) window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+});
+</script>
+
+</body>
+</html>

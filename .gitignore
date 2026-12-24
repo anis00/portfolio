@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Sensitive files – never commit
+assets/js/config.local.js
+
+# Claude Code local settings
+.claude/
+
+# Brief file
+pormpt_portfolio.txt

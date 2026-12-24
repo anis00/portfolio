@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres – Admin Portfolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">AH</div>
+        <div><div class="sidebar-logo-name">Anis HARMEL</div><div class="sidebar-logo-role">Administration</div></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-section">
+        <div class="sidebar-nav-label">Principal</div>
+        <a href="/admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
+        <a href="/admin/projects.html"  class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span>Projets</span></a>
+        <a href="/admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+        <a href="/admin/settings.html"  class="sidebar-link active"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank" class="sidebar-view-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Voir le portfolio</span></a>
+      <button class="sidebar-logout" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i><span>Déconnexion</span></button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <div class="topbar-title">Paramètres</div>
+        <div class="topbar-breadcrumb">
+          <a href="/admin/dashboard.html">Admin</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Paramètres</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-content" style="max-width:720px;">
+
+      <!-- SUPABASE CONFIG -->
+      <div class="form-section">
+        <div class="form-section-title"><i class="fa-solid fa-database"></i> Configuration Supabase</div>
+
+        <div id="supabase-status" style="margin-bottom:1.25rem;"></div>
+
+        <div class="form-group">
+          <label class="form-label">URL du projet Supabase</label>
+          <input type="url" id="supa-url" class="form-input" placeholder="https://xxxx.supabase.co" readonly>
+          <div class="form-hint">Définie dans <code>assets/js/config.js</code></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Clé publique (anon key)</label>
+          <input type="text" id="supa-key" class="form-input" placeholder="eyJhbG..." readonly style="font-family:monospace; font-size:0.75rem;">
+          <div class="form-hint">Clé publique – sans danger pour le frontend. Ne jamais utiliser la clé service_role ici.</div>
+        </div>
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:0.5rem;padding:0.875rem 1rem;font-size:0.8rem;color:#15803d;line-height:1.6;">
+          <i class="fa-solid fa-circle-info"></i>
+          Pour modifier la configuration, éditez directement <code>assets/js/config.js</code> :
+          <br>• Remplacez <code>YOUR_SUPABASE_URL</code> par l'URL de votre projet Supabase
+          <br>• Remplacez <code>YOUR_SUPABASE_ANON_KEY</code> par votre clé anon
+          <br>• Passez <code>useSupabase</code> à <code>true</code>
+        </div>
+      </div>
+
+      <!-- SITE INFO -->
+      <div class="form-section">
+        <div class="form-section-title"><i class="fa-solid fa-globe"></i> Informations du site</div>
+        <div class="form-hint" style="margin-bottom:1rem;">Ces informations sont définies dans <code>assets/js/config.js</code>.</div>
+
+        <div id="site-info" style="display:grid;gap:0.5rem;font-size:0.875rem;">
+        </div>
+      </div>
+
+      <!-- SUPABASE SCHEMA -->
+      <div class="form-section">
+        <div class="form-section-title"><i class="fa-solid fa-code"></i> Ressources de déploiement</div>
+        <div style="display:grid;gap:0.75rem;">
+          <a href="/supabase/schema.sql" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
+            <div class="stat-card-icon blue"><i class="fa-solid fa-file-code"></i></div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;">schema.sql</div>
+              <div style="font-size:0.75rem;color:var(--color-text-muted);">Schéma de la base de données Supabase</div>
+            </div>
+          </a>
+          <a href="/supabase/rls-policies.sql" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
+            <div class="stat-card-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;">rls-policies.sql</div>
+              <div style="font-size:0.75rem;color:var(--color-text-muted);">Politiques de sécurité Row Level Security</div>
+            </div>
+          </a>
+          <a href="/README.md" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
+            <div class="stat-card-icon orange"><i class="fa-solid fa-book"></i></div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;">README.md</div>
+              <div style="font-size:0.75rem;color:var(--color-text-muted);">Documentation du projet</div>
+            </div>
+          </a>
+          <a href="/GUIDE-ADMIN.md" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
+            <div class="stat-card-icon purple"><i class="fa-solid fa-wrench"></i></div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;">GUIDE-ADMIN.md</div>
+              <div style="font-size:0.75rem;color:var(--color-text-muted);">Guide de configuration Supabase et déploiement</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- SESSION INFO -->
+      <div class="form-section" id="session-section" style="display:none;">
+        <div class="form-section-title"><i class="fa-solid fa-user-shield"></i> Session active</div>
+        <div id="session-info" style="font-size:0.875rem;line-height:1.75;"></div>
+        <button class="btn btn-danger btn-sm" id="logout-btn-2" style="margin-top:1rem;">
+          <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/utils.js"></script>
+<script src="/assets/js/i18n.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  document.getElementById('logout-btn').addEventListener('click', async () => {
+    await DB.signOut(); window.location.href = '/admin/';
+  });
+
+  const cfg = window.APP_CONFIG;
+  const isConfigured = cfg?.supabase?.url !== 'YOUR_SUPABASE_URL' && cfg?.supabase?.url;
+
+  // Supabase status
+  const statusEl = document.getElementById('supabase-status');
+  if (isConfigured) {
+    statusEl.innerHTML = '<div style="display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1rem;background:#dcfce7;border:1px solid #bbf7d0;border-radius:0.5rem;font-size:0.875rem;color:#15803d;"><i class="fa-solid fa-circle-check"></i> Supabase configuré et connecté.</div>';
+    document.getElementById('supa-url').value = cfg.supabase.url;
+    document.getElementById('supa-key').value = cfg.supabase.anonKey.substring(0, 20) + '...';
+  } else {
+    statusEl.innerHTML = '<div style="display:flex;align-items:center;gap:0.5rem;padding:0.75rem 1rem;background:#fef3c7;border:1px solid #fde68a;border-radius:0.5rem;font-size:0.875rem;color:#92400e;"><i class="fa-solid fa-triangle-exclamation"></i> Supabase non configuré. Éditez assets/js/config.js</div>';
+  }
+
+  // Site info
+  const siteEl = document.getElementById('site-info');
+  if (cfg?.site) {
+    siteEl.innerHTML = Object.entries(cfg.site).map(([k, v]) =>
+      v ? `<div style="display:flex;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--color-border);">
+        <span style="color:var(--color-text-muted);min-width:140px;">${k}</span>
+        <span style="font-weight:500;">${v}</span>
+      </div>` : ''
+    ).join('');
+  }
+
+  // Session
+  if (isConfigured) {
+    const { data } = await DB.getSession();
+    if (data?.session) {
+      document.getElementById('session-section').style.display = '';
+      document.getElementById('session-info').innerHTML = `
+        <div><strong>Utilisateur :</strong> ${data.session.user.email}</div>
+        <div><strong>Rôle :</strong> ${data.session.user.role || 'authenticated'}</div>
+        <div><strong>Expire :</strong> ${new Date(data.session.expires_at * 1000).toLocaleString('fr-FR')}</div>`;
+      document.getElementById('logout-btn-2').addEventListener('click', async () => {
+        await DB.signOut(); window.location.href = '/admin/';
+      });
+    }
+  }
+});
+</script>
+
+</body>
+</html>
