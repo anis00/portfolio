@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <base href="/portfolio/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>À propos – Anis HARMEL | Expert SIG & Géomatique</title>
   <meta name="description" content="Profil professionnel d'Anis HARMEL, ingénieur en génie civil spécialisé en SIG, géomatique et hydraulique. 17+ ans d'expérience à l'ONAS Tunisie.">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
 
@@ -23,17 +24,17 @@
     </a>
     <div class="nav-links">
       <a href="/"              class="nav-link"        data-i18n="nav.home">Accueil</a>
-      <a href="/about.html"    class="nav-link active" data-i18n="nav.about">À propos</a>
-      <a href="/projects.html" class="nav-link"        data-i18n="nav.projects">Projets</a>
-      <a href="/services.html" class="nav-link"        data-i18n="nav.services">Services</a>
-      <a href="/contact.html"  class="nav-link"        data-i18n="nav.contact">Contact</a>
+      <a href="about.html"    class="nav-link active" data-i18n="nav.about">À propos</a>
+      <a href="projects.html" class="nav-link"        data-i18n="nav.projects">Projets</a>
+      <a href="services.html" class="nav-link"        data-i18n="nav.services">Services</a>
+      <a href="contact.html"  class="nav-link"        data-i18n="nav.contact">Contact</a>
     </div>
     <div class="nav-actions">
       <div class="lang-switcher">
         <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
         <button class="lang-btn"        data-lang="en" onclick="i18n.setLang('en')">EN</button>
       </div>
-      <a href="/contact.html" class="btn btn-primary btn-sm" data-i18n="nav.contact">Contact</a>
+      <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="nav.contact">Contact</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -42,10 +43,10 @@
 </nav>
 <div class="nav-mobile" id="nav-mobile">
   <a href="/"              class="nav-link" data-i18n="nav.home">Accueil</a>
-  <a href="/about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
-  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
-  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
-  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <a href="about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
   <div class="nav-mobile-actions">
     <div class="lang-switcher">
       <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
@@ -77,7 +78,7 @@
             <i class="fa-solid fa-file-arrow-down"></i>
             <span data-i18n="about.download_cv">Télécharger mon CV</span>
           </a>
-          <a href="/contact.html" class="btn btn-outline-white">
+          <a href="contact.html" class="btn btn-outline-white">
             <i class="fa-solid fa-envelope"></i>
             <span data-i18n="nav.contact">Contact</span>
           </a>
@@ -263,11 +264,11 @@
     <h2 class="cta-title" data-i18n="contact.info_title">Travaillons ensemble</h2>
     <p class="cta-desc" data-i18n="contact.info_desc">Disponible pour des missions freelance et des collaborations techniques.</p>
     <div class="cta-actions">
-      <a href="/contact.html" class="btn btn-white btn-lg">
+      <a href="contact.html" class="btn btn-white btn-lg">
         <i class="fa-solid fa-envelope"></i>
         <span data-i18n="contact.form_send">Me contacter</span>
       </a>
-      <a href="/projects.html" class="btn btn-outline-white btn-lg" data-i18n="projects.view_all">
+      <a href="projects.html" class="btn btn-outline-white btn-lg" data-i18n="projects.view_all">
         <i class="fa-solid fa-layer-group"></i>
         Mes projets
       </a>
@@ -281,9 +282,9 @@
     <div class="footer-bottom" style="padding-block:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
       <span>&copy; <span id="footer-year"></span> Anis HARMEL. <span data-i18n="footer.rights">Tous droits réservés.</span></span>
       <div class="footer-bottom-links">
-        <a href="/projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
-        <a href="/contact.html"  class="footer-bottom-link" data-i18n="nav.contact">Contact</a>
-        <a href="/admin/"        class="footer-bottom-link">Admin</a>
+        <a href="projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
+        <a href="contact.html"  class="footer-bottom-link" data-i18n="nav.contact">Contact</a>
+        <a href="admin/"        class="footer-bottom-link">Admin</a>
       </div>
     </div>
   </div>
@@ -293,11 +294,11 @@
   <i class="fa-solid fa-arrow-up"></i>
 </button>
 
-<script src="/assets/js/config.js"></script>
+<script src="assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/js/supabase-client.js"></script>
-<script src="/assets/js/utils.js"></script>
-<script src="/assets/js/i18n.js"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -318,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = new Image();
     img.src = '/assets/images/anis-harmel.jpg';
     img.onload = () => {
-      photoPlaceholder.parentElement.innerHTML = `<img src="/assets/images/anis-harmel.jpg" alt="Anis HARMEL" loading="lazy">`;
+      photoPlaceholder.parentElement.innerHTML = `<img src="assets/images/anis-harmel.jpg" alt="Anis HARMEL" loading="lazy">`;
     };
   }
 });

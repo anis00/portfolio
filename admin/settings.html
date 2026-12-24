@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <base href="/portfolio/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paramètres – Admin Portfolio</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body>
 
@@ -22,10 +23,10 @@
     <nav class="sidebar-nav">
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Principal</div>
-        <a href="/admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
-        <a href="/admin/projects.html"  class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span>Projets</span></a>
-        <a href="/admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
-        <a href="/admin/settings.html"  class="sidebar-link active"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
+        <a href="admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
+        <a href="admin/projects.html"  class="sidebar-link"><i class="fa-solid fa-layer-group"></i><span>Projets</span></a>
+        <a href="admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+        <a href="admin/settings.html"  class="sidebar-link active"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
       </div>
     </nav>
     <div class="sidebar-footer">
@@ -39,7 +40,7 @@
       <div>
         <div class="topbar-title">Paramètres</div>
         <div class="topbar-breadcrumb">
-          <a href="/admin/dashboard.html">Admin</a>
+          <a href="admin/dashboard.html">Admin</a>
           <i class="fa-solid fa-chevron-right"></i>
           <span>Paramètres</span>
         </div>
@@ -86,14 +87,14 @@
       <div class="form-section">
         <div class="form-section-title"><i class="fa-solid fa-code"></i> Ressources de déploiement</div>
         <div style="display:grid;gap:0.75rem;">
-          <a href="/supabase/schema.sql" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
+          <a href="supabase/schema.sql" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
             <div class="stat-card-icon blue"><i class="fa-solid fa-file-code"></i></div>
             <div>
               <div style="font-weight:600;font-size:0.875rem;">schema.sql</div>
               <div style="font-size:0.75rem;color:var(--color-text-muted);">Schéma de la base de données Supabase</div>
             </div>
           </a>
-          <a href="/supabase/rls-policies.sql" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
+          <a href="supabase/rls-policies.sql" target="_blank" class="stat-card" style="text-decoration:none;gap:0.75rem;padding:1rem 1.25rem;">
             <div class="stat-card-icon green"><i class="fa-solid fa-shield-halved"></i></div>
             <div>
               <div style="font-weight:600;font-size:0.875rem;">rls-policies.sql</div>
@@ -132,11 +133,11 @@
 
 <div class="toast-container" id="toast-container"></div>
 
-<script src="/assets/js/config.js"></script>
+<script src="assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/js/supabase-client.js"></script>
-<script src="/assets/js/utils.js"></script>
-<script src="/assets/js/i18n.js"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', async () => {

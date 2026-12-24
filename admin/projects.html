@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <base href="/portfolio/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gestion des projets – Admin Portfolio</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body>
 
@@ -26,13 +27,13 @@
     <nav class="sidebar-nav">
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Principal</div>
-        <a href="/admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
-        <a href="/admin/projects.html"  class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span>Gestion des projets</span></a>
-        <a href="/admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+        <a href="admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
+        <a href="admin/projects.html"  class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span>Gestion des projets</span></a>
+        <a href="admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
       </div>
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Paramètres</div>
-        <a href="/admin/settings.html"  class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
+        <a href="admin/settings.html"  class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
       </div>
     </nav>
     <div class="sidebar-footer">
@@ -47,13 +48,13 @@
       <div>
         <div class="topbar-title">Gestion des projets</div>
         <div class="topbar-breadcrumb">
-          <a href="/admin/dashboard.html">Admin</a>
+          <a href="admin/dashboard.html">Admin</a>
           <i class="fa-solid fa-chevron-right"></i>
           <span>Projets</span>
         </div>
       </div>
       <div class="topbar-right">
-        <a href="/admin/project-form.html" class="btn btn-primary btn-sm">
+        <a href="admin/project-form.html" class="btn btn-primary btn-sm">
           <i class="fa-solid fa-plus"></i>
           Nouveau projet
         </a>
@@ -142,11 +143,11 @@
 
 <div class="toast-container" id="toast-container"></div>
 
-<script src="/assets/js/config.js"></script>
+<script src="assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/js/supabase-client.js"></script>
-<script src="/assets/js/utils.js"></script>
-<script src="/assets/js/i18n.js"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 let allProjects = [];
@@ -261,8 +262,8 @@ function renderTable(projects) {
       <td style="color:var(--color-text-muted);font-size:0.8rem;">${date}</td>
       <td>
         <div style="display:flex;gap:0.3rem;">
-          <a href="/project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir"><i class="fa-solid fa-eye"></i></a>
-          <a href="/admin/project-form.html?id=${id}" class="btn btn-secondary btn-sm btn-icon" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+          <a href="project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir"><i class="fa-solid fa-eye"></i></a>
+          <a href="admin/project-form.html?id=${id}" class="btn btn-secondary btn-sm btn-icon" title="Modifier"><i class="fa-solid fa-pen"></i></a>
           ${isConfigured ? `
             <button onclick="togglePublish('${id}', '${p.status}')" class="btn btn-sm btn-icon ${p.status==='published'?'btn-secondary':'btn-success'}" title="${p.status==='published'?'Dépublier':'Publier'}">
               <i class="fa-solid ${p.status==='published'?'fa-eye-slash':'fa-globe'}"></i>

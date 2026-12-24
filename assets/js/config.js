@@ -52,6 +52,12 @@ const APP_CONFIG = {
   },
 
   // ----------------------------------------------------------------
+  // BASE PATH (for GitHub Pages subdirectory deployment)
+  // Set to '' when site is at root (e.g. custom domain or user pages)
+  // ----------------------------------------------------------------
+  basePath: '/portfolio',
+
+  // ----------------------------------------------------------------
   // DEFAULT LANGUAGE
   // ----------------------------------------------------------------
   defaultLang: 'fr',   // 'fr' or 'en'

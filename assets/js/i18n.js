@@ -23,7 +23,8 @@ const i18n = (() => {
   async function loadLocale(lang) {
     if (loadedLangs[lang]) return loadedLangs[lang];
     try {
-      const res  = await fetch(`/locales/${lang}.json?v=${Date.now()}`);
+      const base = window.APP_CONFIG?.basePath ?? '';
+      const res  = await fetch(`${base}/locales/${lang}.json?v=${Date.now()}`);
       const data = await res.json();
       loadedLangs[lang] = data;
       return data;

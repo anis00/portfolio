@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <base href="/portfolio/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projet – Anis HARMEL</title>
   <meta name="description" content="">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css">
 
   <!-- Dynamic OG tags will be set by JS -->
   <meta property="og:type"  content="article" id="og-type">
@@ -32,10 +33,10 @@
     </a>
     <div class="nav-links">
       <a href="/"              class="nav-link"        data-i18n="nav.home">Accueil</a>
-      <a href="/about.html"    class="nav-link"        data-i18n="nav.about">À propos</a>
-      <a href="/projects.html" class="nav-link active" data-i18n="nav.projects">Projets</a>
-      <a href="/services.html" class="nav-link"        data-i18n="nav.services">Services</a>
-      <a href="/contact.html"  class="nav-link"        data-i18n="nav.contact">Contact</a>
+      <a href="about.html"    class="nav-link"        data-i18n="nav.about">À propos</a>
+      <a href="projects.html" class="nav-link active" data-i18n="nav.projects">Projets</a>
+      <a href="services.html" class="nav-link"        data-i18n="nav.services">Services</a>
+      <a href="contact.html"  class="nav-link"        data-i18n="nav.contact">Contact</a>
     </div>
     <div class="nav-actions">
       <div class="lang-switcher">
@@ -50,10 +51,10 @@
 </nav>
 <div class="nav-mobile" id="nav-mobile">
   <a href="/"              class="nav-link" data-i18n="nav.home">Accueil</a>
-  <a href="/about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
-  <a href="/projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
-  <a href="/services.html" class="nav-link" data-i18n="nav.services">Services</a>
-  <a href="/contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
+  <a href="about.html"    class="nav-link" data-i18n="nav.about">À propos</a>
+  <a href="projects.html" class="nav-link" data-i18n="nav.projects">Projets</a>
+  <a href="services.html" class="nav-link" data-i18n="nav.services">Services</a>
+  <a href="contact.html"  class="nav-link" data-i18n="nav.contact">Contact</a>
   <div class="nav-mobile-actions">
     <div class="lang-switcher">
       <button class="lang-btn active" data-lang="fr" onclick="i18n.setLang('fr')">FR</button>
@@ -79,7 +80,7 @@
       <h1 class="page-404-title" data-i18n="project_detail.not_found">Projet introuvable</h1>
       <p class="page-404-desc" data-i18n="project_detail.not_found_desc">Le projet que vous recherchez n'existe pas ou a été déplacé.</p>
       <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-        <a href="/projects.html" class="btn btn-white btn-lg" data-i18n="project_detail.back">Retour aux projets</a>
+        <a href="projects.html" class="btn btn-white btn-lg" data-i18n="project_detail.back">Retour aux projets</a>
         <a href="/" class="btn btn-outline-white btn-lg" data-i18n="nav.home">Accueil</a>
       </div>
     </div>
@@ -98,7 +99,7 @@
         <div class="project-breadcrumb">
           <a href="/" data-i18n="nav.home">Accueil</a>
           <i class="fa-solid fa-chevron-right"></i>
-          <a href="/projects.html" data-i18n="nav.projects">Projets</a>
+          <a href="projects.html" data-i18n="nav.projects">Projets</a>
           <i class="fa-solid fa-chevron-right"></i>
           <span id="breadcrumb-title"></span>
         </div>
@@ -207,7 +208,7 @@
       </div>
 
       <!-- Back to projects -->
-      <a href="/projects.html" class="btn btn-outline" style="width:100%; justify-content:center;">
+      <a href="projects.html" class="btn btn-outline" style="width:100%; justify-content:center;">
         <i class="fa-solid fa-arrow-left"></i>
         <span data-i18n="project_detail.back">Retour aux projets</span>
       </a>
@@ -228,9 +229,9 @@
     <div class="footer-bottom" style="padding-block:1.5rem; border-top:1px solid rgba(255,255,255,0.08);">
       <span>&copy; <span id="footer-year"></span> Anis HARMEL.</span>
       <div class="footer-bottom-links">
-        <a href="/projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
-        <a href="/contact.html"  class="footer-bottom-link" data-i18n="nav.contact">Contact</a>
-        <a href="/admin/"        class="footer-bottom-link">Admin</a>
+        <a href="projects.html" class="footer-bottom-link" data-i18n="nav.projects">Projets</a>
+        <a href="contact.html"  class="footer-bottom-link" data-i18n="nav.contact">Contact</a>
+        <a href="admin/"        class="footer-bottom-link">Admin</a>
       </div>
     </div>
   </div>
@@ -243,11 +244,11 @@
 <!-- ============================================================
      SCRIPTS
      ============================================================ -->
-<script src="/assets/js/config.js"></script>
+<script src="assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/js/supabase-client.js"></script>
-<script src="/assets/js/utils.js"></script>
-<script src="/assets/js/i18n.js"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 let currentProject = null;
@@ -535,12 +536,12 @@ async function loadAdjacentProjects(slug, lang) {
 
   navEl.innerHTML = `
     ${prev ? `
-      <a href="/project/?slug=${prev.slug}" class="project-nav-item prev">
+      <a href="project/?slug=${prev.slug}" class="project-nav-item prev">
         <span class="project-nav-direction"><i class="fa-solid fa-arrow-left"></i> ${prevLabel}</span>
         <span class="project-nav-title">${utils.getProjectField(prev, 'title', lang)}</span>
       </a>` : '<div></div>'}
     ${next ? `
-      <a href="/project/?slug=${next.slug}" class="project-nav-item next">
+      <a href="project/?slug=${next.slug}" class="project-nav-item next">
         <span class="project-nav-direction">${nextLabel} <i class="fa-solid fa-arrow-right"></i></span>
         <span class="project-nav-title">${utils.getProjectField(next, 'title', lang)}</span>
       </a>` : '<div></div>'}`;

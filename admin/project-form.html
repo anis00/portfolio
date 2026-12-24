@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <base href="/portfolio/">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Formulaire projet – Admin Portfolio</title>
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="/assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
 </head>
 <body>
 
@@ -23,9 +24,9 @@
     <nav class="sidebar-nav">
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Principal</div>
-        <a href="/admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
-        <a href="/admin/projects.html"  class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span>Projets</span></a>
-        <a href="/admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+        <a href="admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
+        <a href="admin/projects.html"  class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span>Projets</span></a>
+        <a href="admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
       </div>
     </nav>
     <div class="sidebar-footer">
@@ -39,9 +40,9 @@
       <div>
         <div class="topbar-title" id="page-title">Nouveau projet</div>
         <div class="topbar-breadcrumb">
-          <a href="/admin/dashboard.html">Admin</a>
+          <a href="admin/dashboard.html">Admin</a>
           <i class="fa-solid fa-chevron-right"></i>
-          <a href="/admin/projects.html">Projets</a>
+          <a href="admin/projects.html">Projets</a>
           <i class="fa-solid fa-chevron-right"></i>
           <span id="breadcrumb-label">Nouveau</span>
         </div>
@@ -329,11 +330,11 @@
 .list-item-row input { flex:1; }
 </style>
 
-<script src="/assets/js/config.js"></script>
+<script src="assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/js/supabase-client.js"></script>
-<script src="/assets/js/utils.js"></script>
-<script src="/assets/js/i18n.js"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/i18n.js"></script>
 
 <script>
 let projectId = null;

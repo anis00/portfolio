@@ -70,7 +70,8 @@ const DB = (() => {
 
   async function getProjectsFromLocal({ category, tech, year, search } = {}) {
     try {
-      const res = await fetch('/data/projects.json');
+      const base = window.APP_CONFIG?.basePath ?? '';
+      const res = await fetch(`${base}/data/projects.json`);
       const all = await res.json();
       let projects = all.filter(p => p.status === 'published');
 
@@ -133,7 +134,8 @@ const DB = (() => {
 
   async function getProjectBySlugFromLocal(slug) {
     try {
-      const res = await fetch('/data/projects.json');
+      const base = window.APP_CONFIG?.basePath ?? '';
+      const res = await fetch(`${base}/data/projects.json`);
       const all = await res.json();
       const project = all.find(p => p.slug === slug && p.status === 'published');
       if (!project) return { data: null, error: new Error('Not found') };
