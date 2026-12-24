@@ -283,12 +283,12 @@ function renderProject(p, lang) {
   document.getElementById('og-title').content = title;
   document.getElementById('og-desc').content  = desc;
   document.getElementById('og-url').content   = window.location.href;
-  if (p.cover_image) document.getElementById('og-image').content = p.cover_image;
+  if (p.cover_image) document.getElementById('og-image').content = assetUrl(p.cover_image);
 
   // Cover
   if (p.cover_image) {
     const img = document.getElementById('cover-img');
-    img.src   = p.cover_image;
+    img.src   = assetUrl(p.cover_image);
     img.alt   = title;
     img.style.display = 'block';
   } else {
@@ -367,8 +367,8 @@ function renderProject(p, lang) {
   const gallery = p.gallery || [];
   if (gallery.length) {
     document.getElementById('project-gallery').innerHTML = gallery.map((img, i) =>
-      `<div class="gallery-item" onclick="openLightbox('${img}')">
-         <img src="${img}" alt="${title} – image ${i+1}" loading="lazy">
+      `<div class="gallery-item" onclick="openLightbox('${assetUrl(img)}')">
+         <img src="${assetUrl(img)}" alt="${title} – image ${i+1}" loading="lazy">
          <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
        </div>`
     ).join('');
@@ -556,7 +556,7 @@ function initLightbox() {
   const closeBtn  = document.getElementById('lightbox-close');
 
   window.openLightbox = (src) => {
-    lightboxImg.src = src;
+    lightboxImg.src = assetUrl(src);
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
   };

@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const photoWrap = document.getElementById('hero-photo-wrap');
   if (photoWrap) {
     const img = new Image();
-    img.src = '/assets/images/anis-harmel.jpg';
+    img.src = assetUrl('/assets/images/anis-harmel.jpg');
     img.onload = () => {
       photoWrap.innerHTML = `<img src="assets/images/anis-harmel.jpg" alt="Anis HARMEL" loading="lazy">`;
     };
@@ -593,7 +593,7 @@ function renderProjectCard(p, lang) {
   const techBadges = (p.technologies || []).slice(0, 3).map(t => utils.techBadge(t)).join('');
 
   const imgHtml = p.cover_image
-    ? `<img src="${p.cover_image}" alt="${title}" loading="lazy">`
+    ? `<img src="${assetUrl(p.cover_image)}" alt="${title}" loading="lazy">`
     : `<div class="project-card-image-placeholder"><i class="fa-solid fa-map-location-dot"></i></div>`;
 
   const viewLabel = i18n.t('projects.view_project');

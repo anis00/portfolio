@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const photoPlaceholder = document.getElementById('about-photo-placeholder');
   if (photoPlaceholder) {
     const img = new Image();
-    img.src = '/assets/images/anis-harmel.jpg';
+    img.src = assetUrl('/assets/images/anis-harmel.jpg');
     img.onload = () => {
       photoPlaceholder.parentElement.innerHTML = `<img src="assets/images/anis-harmel.jpg" alt="Anis HARMEL" loading="lazy">`;
     };

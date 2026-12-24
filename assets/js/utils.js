@@ -3,6 +3,14 @@
  * Shared helpers used across all pages.
  */
 
+// ---- Resolve asset URL with basePath prefix ----
+function assetUrl(path) {
+  if (!path || path.startsWith('http') || path.startsWith('//')) return path;
+  const base = window.APP_CONFIG?.basePath ?? '';
+  // path already starts with '/', just prepend base
+  return base + path;
+}
+
 // ---- Format file size ----
 function formatFileSize(bytes) {
   if (!bytes || bytes === 0) return '';

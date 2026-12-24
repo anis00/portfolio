@@ -364,7 +364,7 @@ function renderCard(p, lang) {
   const viewLabel = i18n.t('projects.view_project');
 
   const imgHtml = p.cover_image
-    ? `<img src="${p.cover_image}" alt="${title}" loading="lazy">`
+    ? `<img src="${assetUrl(p.cover_image)}" alt="${title}" loading="lazy">`
     : `<div class="project-card-image-placeholder"><i class="fa-solid fa-map-location-dot"></i></div>`;
 
   return `
