@@ -14,8 +14,8 @@ const APP_CONFIG = {
   // SUPABASE CONFIGURATION
   // ----------------------------------------------------------------
   supabase: {
-    url:     'YOUR_SUPABASE_URL',       // e.g. https://xxxx.supabase.co
-    anonKey: 'YOUR_SUPABASE_ANON_KEY',  // Safe for public frontend use
+    url:     'https://ctwpbtwvrudyfjpdjlyn.supabase.co/rest/v1/',       // e.g. https://xxxx.supabase.co
+    anonKey: 'sb_publishable_qraAlVoCaxy905qYD95cow_yFRgD4w_',  // Safe for public frontend use
   },
 
   // ----------------------------------------------------------------
@@ -38,7 +38,7 @@ const APP_CONFIG = {
   // ----------------------------------------------------------------
   features: {
     // If false, projects are loaded from /data/projects.json (local fallback)
-    useSupabase: false,
+    useSupabase: true,
 
     // Show contact form (requires a form backend like Formspree or Supabase)
     contactForm: false,
