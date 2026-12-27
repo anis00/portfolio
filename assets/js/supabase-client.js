@@ -8,6 +8,9 @@ const DB = (() => {
   let supabase = null;
 
   // ---- Initialize Supabase client ----
+  // The client is initialized whenever credentials are present,
+  // regardless of the useSupabase flag (auth always needs it).
+  // useSupabase only controls whether project DATA comes from Supabase or local JSON.
   function init() {
     const cfg = window.APP_CONFIG?.supabase;
     if (
@@ -15,25 +18,27 @@ const DB = (() => {
       cfg.url &&
       cfg.url !== 'YOUR_SUPABASE_URL' &&
       cfg.anonKey &&
-      cfg.anonKey !== 'YOUR_SUPABASE_ANON_KEY' &&
-      window.APP_CONFIG?.features?.useSupabase
+      cfg.anonKey !== 'YOUR_SUPABASE_ANON_KEY'
     ) {
       try {
         supabase = window.supabase.createClient(cfg.url, cfg.anonKey);
         console.log('[DB] Supabase client initialized');
+        if (!window.APP_CONFIG?.features?.useSupabase) {
+          console.info('[DB] useSupabase=false: project data loaded from local JSON');
+        }
       } catch (e) {
         console.warn('[DB] Supabase init failed:', e);
         supabase = null;
       }
     } else {
-      console.info('[DB] Using local JSON fallback (Supabase not configured)');
+      console.info('[DB] Supabase not configured – using local JSON fallback');
     }
   }
 
   // ---- PROJECTS ----
 
   async function getProjects({ category, tech, year, search, limit, offset } = {}) {
-    if (supabase) {
+    if (supabase && window.APP_CONFIG?.features?.useSupabase) {
       return getProjectsFromSupabase({ category, tech, year, search, limit, offset });
     }
     return getProjectsFromLocal({ category, tech, year, search, limit, offset });
@@ -101,7 +106,7 @@ const DB = (() => {
   }
 
   async function getProjectBySlug(slug) {
-    if (supabase) {
+    if (supabase && window.APP_CONFIG?.features?.useSupabase) {
       return getProjectBySlugFromSupabase(slug);
     }
     return getProjectBySlugFromLocal(slug);
