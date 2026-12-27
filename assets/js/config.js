@@ -14,8 +14,8 @@ const APP_CONFIG = {
   // SUPABASE CONFIGURATION
   // ----------------------------------------------------------------
   supabase: {
-    url:     'https://ctwpbtwvrudyfjpdjlyn.supabase.co/rest/v1/',       // e.g. https://xxxx.supabase.co
-    anonKey: 'sb_publishable_qraAlVoCaxy905qYD95cow_yFRgD4w_',  // Safe for public frontend use
+    url:     'https://ctwpbtwvrudyfjpdjlyn.supabase.co',
+    anonKey: 'sb_publishable_qraAlVoCaxy905qYD95cow_yFRgD4w_',
   },
 
   // ----------------------------------------------------------------
