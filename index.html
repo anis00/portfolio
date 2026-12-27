@@ -599,7 +599,7 @@ function renderProjectCard(p, lang) {
   const viewLabel = i18n.t('projects.view_project');
 
   return `
-    <article class="project-card fade-in" onclick="location.href='/project/?slug=${p.slug}'">
+    <article class="project-card fade-in"  onclick="location.href=assetUrl('/project/')+'?slug=${p.slug}'">
       <div class="project-card-image">
         ${imgHtml}
         <div class="project-card-category">
@@ -616,7 +616,7 @@ function renderProjectCard(p, lang) {
         <div class="project-card-tags">${techBadges}</div>
       </div>
       <div class="project-card-footer">
-        <a href="project/?slug=${p.slug}" class="project-card-link">
+        <a href="${assetUrl('/project/')}?slug=${p.slug}" class="project-card-link">
           ${viewLabel} <i class="fa-solid fa-arrow-right"></i>
         </a>
       </div>

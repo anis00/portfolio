@@ -38,7 +38,7 @@ const APP_CONFIG = {
   // ----------------------------------------------------------------
   features: {
     // If false, projects are loaded from /data/projects.json (local fallback)
-    useSupabase: true,
+    useSupabase: false,
 
     // Show contact form (requires a form backend like Formspree or Supabase)
     contactForm: false,

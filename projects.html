@@ -368,7 +368,7 @@ function renderCard(p, lang) {
     : `<div class="project-card-image-placeholder"><i class="fa-solid fa-map-location-dot"></i></div>`;
 
   return `
-    <article class="project-card fade-in" onclick="location.href='/project/?slug=${p.slug}'">
+    <article class="project-card fade-in" onclick="location.href=assetUrl('/project/')+'?slug=${p.slug}'">
       <div class="project-card-image">
         ${imgHtml}
         <div class="project-card-category">
@@ -385,7 +385,7 @@ function renderCard(p, lang) {
         <div class="project-card-tags">${techBadges}</div>
       </div>
       <div class="project-card-footer">
-        <a href="project/?slug=${p.slug}" class="project-card-link">
+        <a href="${assetUrl('/project/')}?slug=${p.slug}" class="project-card-link">
           ${viewLabel} <i class="fa-solid fa-arrow-right"></i>
         </a>
         ${p.client && p.client !== 'Confidentiel' ? `<span class="project-card-meta-item" style="font-size:0.75rem;color:var(--color-text-muted);"><i class="fa-regular fa-building"></i> ${p.client}</span>` : ''}
