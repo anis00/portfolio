@@ -166,11 +166,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Auth
   if (isConfigured) {
     const { data } = await DB.getSession();
-    if (!data?.session) { window.location.href = '/admin/'; return; }
+    if (!data?.session) { window.location.href = 'index.html'; return; }
   }
 
   document.getElementById('logout-btn').addEventListener('click', async () => {
-    await DB.signOut(); window.location.href = '/admin/';
+    await DB.signOut(); window.location.href = 'index.html';
   });
 
   // Filter handlers
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Open "new project" form if action=new in URL
   if (utils.getUrlParam('action') === 'new') {
-    window.location.href = '/admin/project-form.html';
+    window.location.href = 'project-form.html';
   }
 });
 

@@ -351,14 +351,14 @@ const isConfigured = (() => {
 document.addEventListener('DOMContentLoaded', async () => {
   if (isConfigured) {
     const { data } = await DB.getSession();
-    if (!data?.session) { window.location.href = '/admin/'; return; }
+    if (!data?.session) { window.location.href = 'index.html'; return; }
   } else {
     document.getElementById('local-mode-warning').classList.remove('hidden');
     document.getElementById('supabase-only-msg').classList.remove('hidden');
   }
 
   document.getElementById('logout-btn').addEventListener('click', async () => {
-    await DB.signOut(); window.location.href = '/admin/';
+    await DB.signOut(); window.location.href = 'index.html';
   });
 
   // Tabs

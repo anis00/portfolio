@@ -140,7 +140,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('logout-btn').addEventListener('click', async () => {
-    await DB.signOut(); window.location.href = '/admin/';
+    await DB.signOut(); window.location.href = 'index.html';
   });
 
   const cfg = window.APP_CONFIG;
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div><strong>Rôle :</strong> ${data.session.user.role || 'authenticated'}</div>
         <div><strong>Expire :</strong> ${new Date(data.session.expires_at * 1000).toLocaleString('fr-FR')}</div>`;
       document.getElementById('logout-btn-2').addEventListener('click', async () => {
-        await DB.signOut(); window.location.href = '/admin/';
+        await DB.signOut(); window.location.href = 'index.html';
       });
     }
   }

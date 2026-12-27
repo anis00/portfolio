@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Check for existing session
     const { data } = await DB.getSession();
     if (data?.session) {
-      window.location.href = '/admin/dashboard.html';
+      window.location.href = 'dashboard.html';
       return;
     }
   }
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       loginText.textContent = i18n.t('admin.login_btn');
     } else {
       loginText.textContent = 'Redirection...';
-      window.location.href = '/admin/dashboard.html';
+      window.location.href = 'dashboard.html';
     }
   });
 });

@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const isConfigured = cfg && cfg.url !== 'YOUR_SUPABASE_URL';
 
   if (isConfigured && !sessionData?.session) {
-    window.location.href = '/admin/';
+    window.location.href = 'index.html';
     return;
   }
 
@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Logout
   document.getElementById('logout-btn').addEventListener('click', async () => {
     await DB.signOut();
-    window.location.href = '/admin/';
+    window.location.href = 'index.html';
   });
 
   // Load stats
