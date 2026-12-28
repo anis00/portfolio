@@ -15,7 +15,7 @@ const APP_CONFIG = {
   // ----------------------------------------------------------------
   supabase: {
     url:     'https://ctwpbtwvrudyfjpdjlyn.supabase.co',
-    anonKey: 'sb_publishable_qraAlVoCaxy905qYD95cow_yFRgD4w_',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN0d3BidHd2cnVkeWZqcGRqbHluIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTcwNjAsImV4cCI6MjExMzczMzA2MH0.tbRJISVpdafCZwoNb05mYLukk9HWpObTKpc9PSfIOKY',
   },
 
   // ----------------------------------------------------------------
