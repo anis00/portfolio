@@ -26,15 +26,15 @@
     <nav class="sidebar-nav">
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Principal</div>
-        <a href="admin/dashboard.html" class="sidebar-link active">
+        <a href="dashboard.html" class="sidebar-link active">
           <i class="fa-solid fa-gauge"></i>
           <span data-i18n="admin.dashboard">Tableau de bord</span>
         </a>
-        <a href="admin/projects.html" class="sidebar-link">
+        <a href="projects.html" class="sidebar-link">
           <i class="fa-solid fa-layer-group"></i>
           <span data-i18n="admin.manage_projects">Gestion des projets</span>
         </a>
-        <a href="admin/documents.html" class="sidebar-link">
+        <a href="documents.html" class="sidebar-link">
           <i class="fa-solid fa-folder-open"></i>
           <span data-i18n="admin.manage_docs">Gestion des documents</span>
         </a>
@@ -42,7 +42,7 @@
 
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Paramètres</div>
-        <a href="admin/settings.html" class="sidebar-link">
+        <a href="settings.html" class="sidebar-link">
           <i class="fa-solid fa-gear"></i>
           <span data-i18n="admin.settings">Paramètres</span>
         </a>
@@ -68,13 +68,13 @@
       <div>
         <div class="topbar-title" data-i18n="admin.dashboard">Tableau de bord</div>
         <div class="topbar-breadcrumb">
-          <a href="admin/dashboard.html">Admin</a>
+          <a href="dashboard.html">Admin</a>
           <i class="fa-solid fa-chevron-right"></i>
           <span data-i18n="admin.dashboard">Tableau de bord</span>
         </div>
       </div>
       <div class="topbar-right">
-        <a href="admin/projects.html" class="btn btn-primary btn-sm">
+        <a href="projects.html" class="btn btn-primary btn-sm">
           <i class="fa-solid fa-plus"></i>
           <span data-i18n="admin.add_project">Nouveau projet</span>
         </a>
@@ -136,14 +136,14 @@
 
       <!-- QUICK ACTIONS -->
       <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:1rem; margin-bottom:2rem;">
-        <a href="admin/projects.html?action=new" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
+        <a href="projects.html?action=new" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
           <div class="stat-card-icon blue"><i class="fa-solid fa-plus"></i></div>
           <div>
             <div style="font-weight:600; font-size:0.9rem; color:var(--color-navy);" data-i18n="admin.add_project">Nouveau projet</div>
             <div style="font-size:0.75rem; color:var(--color-text-muted);">Créer et publier</div>
           </div>
         </a>
-        <a href="admin/documents.html" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
+        <a href="documents.html" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
           <div class="stat-card-icon purple"><i class="fa-solid fa-upload"></i></div>
           <div>
             <div style="font-weight:600; font-size:0.9rem; color:var(--color-navy);">Upload fichiers</div>
@@ -157,7 +157,7 @@
             <div style="font-size:0.75rem; color:var(--color-text-muted);">Portfolio public</div>
           </div>
         </a>
-        <a href="admin/settings.html" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
+        <a href="settings.html" class="stat-card" style="text-decoration:none; cursor:pointer; gap:0.75rem;">
           <div class="stat-card-icon orange"><i class="fa-solid fa-gear"></i></div>
           <div>
             <div style="font-weight:600; font-size:0.9rem; color:var(--color-navy);" data-i18n="admin.settings">Paramètres</div>
@@ -170,7 +170,7 @@
       <div class="admin-table-wrap">
         <div class="admin-table-header">
           <div class="admin-table-title" data-i18n="admin.recent_projects">Derniers projets</div>
-          <a href="admin/projects.html" class="btn btn-secondary btn-sm">
+          <a href="projects.html" class="btn btn-secondary btn-sm">
             <span>Voir tout</span>
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -292,10 +292,10 @@ function renderRecentProjects(projects) {
       <td style="color:var(--color-text-muted);">${date}</td>
       <td>
         <div style="display:flex; gap:0.4rem;">
-          <a href="project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir">
+          <a href="${(window.APP_CONFIG?.basePath||'')}/project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir">
             <i class="fa-solid fa-eye"></i>
           </a>
-          <a href="admin/project-form.html?id=${p.id || p.slug}" class="btn btn-secondary btn-sm btn-icon" title="Modifier">
+          <a href="project-form.html?id=${p.id || p.slug}" class="btn btn-secondary btn-sm btn-icon" title="Modifier">
             <i class="fa-solid fa-pen"></i>
           </a>
         </div>

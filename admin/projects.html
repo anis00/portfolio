@@ -25,13 +25,13 @@
     <nav class="sidebar-nav">
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Principal</div>
-        <a href="admin/dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
-        <a href="admin/projects.html"  class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span>Gestion des projets</span></a>
-        <a href="admin/documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
+        <a href="dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge"></i><span>Tableau de bord</span></a>
+        <a href="projects.html"  class="sidebar-link active"><i class="fa-solid fa-layer-group"></i><span>Gestion des projets</span></a>
+        <a href="documents.html" class="sidebar-link"><i class="fa-solid fa-folder-open"></i><span>Documents</span></a>
       </div>
       <div class="sidebar-nav-section">
         <div class="sidebar-nav-label">Paramètres</div>
-        <a href="admin/settings.html"  class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
+        <a href="settings.html"  class="sidebar-link"><i class="fa-solid fa-gear"></i><span>Paramètres</span></a>
       </div>
     </nav>
     <div class="sidebar-footer">
@@ -46,13 +46,13 @@
       <div>
         <div class="topbar-title">Gestion des projets</div>
         <div class="topbar-breadcrumb">
-          <a href="admin/dashboard.html">Admin</a>
+          <a href="dashboard.html">Admin</a>
           <i class="fa-solid fa-chevron-right"></i>
           <span>Projets</span>
         </div>
       </div>
       <div class="topbar-right">
-        <a href="admin/project-form.html" class="btn btn-primary btn-sm">
+        <a href="project-form.html" class="btn btn-primary btn-sm">
           <i class="fa-solid fa-plus"></i>
           Nouveau projet
         </a>
@@ -260,8 +260,8 @@ function renderTable(projects) {
       <td style="color:var(--color-text-muted);font-size:0.8rem;">${date}</td>
       <td>
         <div style="display:flex;gap:0.3rem;">
-          <a href="project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir"><i class="fa-solid fa-eye"></i></a>
-          <a href="admin/project-form.html?id=${id}" class="btn btn-secondary btn-sm btn-icon" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+          <a href="${(window.APP_CONFIG?.basePath||'')}/project/?slug=${p.slug}" target="_blank" class="btn btn-secondary btn-sm btn-icon" title="Voir"><i class="fa-solid fa-eye"></i></a>
+          <a href="project-form.html?id=${id}" class="btn btn-secondary btn-sm btn-icon" title="Modifier"><i class="fa-solid fa-pen"></i></a>
           ${isConfigured ? `
             <button onclick="togglePublish('${id}', '${p.status}')" class="btn btn-sm btn-icon ${p.status==='published'?'btn-secondary':'btn-success'}" title="${p.status==='published'?'Dépublier':'Publier'}">
               <i class="fa-solid ${p.status==='published'?'fa-eye-slash':'fa-globe'}"></i>
