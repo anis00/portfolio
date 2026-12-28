@@ -21,7 +21,14 @@ const DB = (() => {
       cfg.anonKey !== 'YOUR_SUPABASE_ANON_KEY'
     ) {
       try {
-        supabase = window.supabase.createClient(cfg.url, cfg.anonKey);
+        supabase = window.supabase.createClient(cfg.url, cfg.anonKey, {
+          global: {
+            headers: {
+              'apikey': cfg.anonKey,
+              'Authorization': 'Bearer ' + cfg.anonKey,
+            }
+          }
+        });
         console.log('[DB] Supabase client initialized');
         if (!window.APP_CONFIG?.features?.useSupabase) {
           console.info('[DB] useSupabase=false: project data loaded from local JSON');
