@@ -325,7 +325,8 @@ function applyFilters() {
   const lang = i18n.lang || 'fr';
 
   filteredProjects = allProjects.filter(p => {
-    if (category !== 'all' && p.category !== category) return false;
+    if (category === 'sig_pro' && p.category === 'personal') return false;
+    if (category !== 'all' && category !== 'sig_pro' && p.category !== category) return false;
     if (tech !== 'all' && !(p.technologies || []).includes(tech)) return false;
     if (year !== 'all' && !(p.date || '').toString().includes(year)) return false;
     if (search) {
