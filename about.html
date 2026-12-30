@@ -292,10 +292,10 @@
   <i class="fa-solid fa-arrow-up"></i>
 </button>
 
-<script src="assets/js/config.js"></script>
+<script src="assets/js/config.js?v=20261230"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/js/supabase-client.js"></script>
-<script src="assets/js/utils.js"></script>
+<script src="assets/js/utils.js?v=20261230"></script>
 <script src="assets/js/i18n.js"></script>
 
 <script>
@@ -306,10 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('footer-year').textContent = new Date().getFullYear();
 
   const cfg = window.APP_CONFIG?.site;
-  if (cfg?.cvUrl) {
-    const cvBtn = document.getElementById('cv-btn');
-    if (cvBtn) { cvBtn.href = cfg.cvUrl; cvBtn.setAttribute('download',''); }
-  }
+  initCvLink('cv-btn');
 
   // Check for profile photo
   const photoPlaceholder = document.getElementById('about-photo-placeholder');

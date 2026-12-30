@@ -11,6 +11,19 @@ function assetUrl(path) {
   return base + path;
 }
 
+// ---- CV button: right file for the current language, with basePath ----
+function initCvLink(btnId) {
+  const btn = document.getElementById(btnId);
+  const urls = window.APP_CONFIG?.site?.cvUrl;
+  if (!btn || !urls) return;
+  const update = (lang) => {
+    btn.href = assetUrl(urls[lang] || urls.fr);
+    btn.setAttribute('download', '');
+  };
+  update(document.documentElement.lang === 'en' ? 'en' : 'fr');
+  document.addEventListener('langchange', (e) => update(e.detail.lang));
+}
+
 // ---- Format file size ----
 function formatFileSize(bytes) {
   if (!bytes || bytes === 0) return '';

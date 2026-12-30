@@ -28,9 +28,12 @@ const APP_CONFIG = {
     phone:    '+216 56 555 214',
     linkedin: 'https://www.linkedin.com/in/anisharmel',
     github:   'https://github.com/anis00',
-    upwork:   'https://www.upwork.com/freelancers/anisharmel',
+    upwork:   'https://www.upwork.com/freelancers/~013b76a6985c36d51a',
     location: 'Tunis, Tunisie',
-    cvUrl:    '/assets/files/CV_Anis_HARMEL.pdf',
+    cvUrl: {
+      fr: '/assets/files/CV_Anis_HARMEL_Complet_FR.pdf',
+      en: '/assets/files/CV_Anis_HARMEL_Full_EN.pdf',
+    },
   },
 
   // ----------------------------------------------------------------

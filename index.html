@@ -544,10 +544,10 @@
 <!-- ============================================================
      SCRIPTS
      ============================================================ -->
-<script src="assets/js/config.js"></script>
+<script src="assets/js/config.js?v=20261230"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/js/supabase-client.js"></script>
-<script src="assets/js/utils.js"></script>
+<script src="assets/js/utils.js?v=20261230"></script>
 <script src="assets/js/i18n.js"></script>
 
 <script>
@@ -575,10 +575,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const upEl = document.getElementById('footer-upwork');
       if (upEl) upEl.href = cfg.upwork;
     }
-    if (cfg.cvUrl) {
-      const cvBtn = document.getElementById('cv-download-btn');
-      if (cvBtn) { cvBtn.href = cfg.cvUrl; cvBtn.setAttribute('download', ''); }
-    }
+    initCvLink('cv-download-btn');
   }
 
   // Check for profile photo
