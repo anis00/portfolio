@@ -3,17 +3,17 @@
 <head>  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projet – Anis HARMEL</title>
-  <meta name="description" content="">
+  <meta name="description" content="Projet SIG et géomatique réalisé par Anis HARMEL, ingénieur expert SIG, géomatique et hydraulique." id="meta-desc">
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="../assets/css/main.css">
 
   <!-- Dynamic OG tags will be set by JS -->
   <meta property="og:type"  content="article" id="og-type">
-  <meta property="og:title" content="" id="og-title">
-  <meta property="og:description" content="" id="og-desc">
-  <meta property="og:image" content="" id="og-image">
-  <meta property="og:url"   content="" id="og-url">
+  <meta property="og:title" content="Projet – Anis HARMEL" id="og-title">
+  <meta property="og:description" content="Projet SIG et géomatique réalisé par Anis HARMEL, ingénieur expert SIG, géomatique et hydraulique." id="og-desc">
+  <meta property="og:image" content="https://anis00.github.io/portfolio/assets/images/og-image.jpg" id="og-image">
+  <meta property="og:url"   content="https://anis00.github.io/portfolio/projects.html" id="og-url">
 </head>
 <body>
 
@@ -244,7 +244,7 @@
      ============================================================ -->
 <script src="../assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/supabase-client.js?v=20261231"></script>
 <script src="../assets/js/utils.js"></script>
 <script src="../assets/js/i18n.js"></script>
 
@@ -282,8 +282,9 @@ function renderProject(p, lang) {
   document.title = `${title} – Anis HARMEL`;
   document.getElementById('og-title').content = title;
   document.getElementById('og-desc').content  = desc;
+  document.getElementById('meta-desc').content = desc;
   document.getElementById('og-url').content   = window.location.href;
-  if (p.cover_image) document.getElementById('og-image').content = assetUrl(p.cover_image);
+  if (p.cover_image) document.getElementById('og-image').content = new URL(assetUrl(p.cover_image), window.location.href).href;
 
   // Cover
   if (p.cover_image) {
@@ -534,12 +535,12 @@ async function loadAdjacentProjects(slug, lang) {
 
   navEl.innerHTML = `
     ${prev ? `
-      <a href="project/?slug=${prev.slug}" class="project-nav-item prev">
+      <a href="../project/?slug=${prev.slug}" class="project-nav-item prev">
         <span class="project-nav-direction"><i class="fa-solid fa-arrow-left"></i> ${prevLabel}</span>
         <span class="project-nav-title">${utils.getProjectField(prev, 'title', lang)}</span>
       </a>` : '<div></div>'}
     ${next ? `
-      <a href="project/?slug=${next.slug}" class="project-nav-item next">
+      <a href="../project/?slug=${next.slug}" class="project-nav-item next">
         <span class="project-nav-direction">${nextLabel} <i class="fa-solid fa-arrow-right"></i></span>
         <span class="project-nav-title">${utils.getProjectField(next, 'title', lang)}</span>
       </a>` : '<div></div>'}`;

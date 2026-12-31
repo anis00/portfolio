@@ -188,6 +188,7 @@
     "form_sending": "Envoi en cours...",
     "form_success": "Message envoyé avec succès !",
     "form_error": "Une erreur est survenue. Veuillez réessayer.",
+    "form_mailto": "Votre messagerie va s'ouvrir avec le message prérempli : il ne sera envoyé qu'après votre validation. Si rien ne s'ouvre, écrivez-moi directement à l'adresse indiquée sur cette page.",
     "form_note": "Réponse habituelle sous 24-48 heures."
   },
   "footer": {

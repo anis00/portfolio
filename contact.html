@@ -4,6 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact – Anis HARMEL | Expert SIG & Géomatique</title>
   <meta name="description" content="Contacter Anis HARMEL, expert SIG et géomatique. Disponible pour des missions freelance internationales.">
+  <link rel="canonical" href="https://anis00.github.io/portfolio/contact.html">
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="Contact – Anis HARMEL | Expert SIG & Géomatique">
+  <meta property="og:description" content="Contacter Anis HARMEL, expert SIG et géomatique. Disponible pour des missions freelance internationales.">
+  <meta property="og:url"         content="https://anis00.github.io/portfolio/contact.html">
+  <meta property="og:image"       content="https://anis00.github.io/portfolio/assets/images/og-image.jpg">
+  <meta name="twitter:card"       content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -186,10 +193,9 @@
             </button>
           </form>
 
-          <!-- Note about form backend -->
-          <div id="form-note-no-backend" style="margin-top:1rem; padding:0.875rem; background:var(--color-bg-alt); border-radius:0.5rem; font-size:0.8rem; color:var(--color-text-muted); line-height:1.6;" class="hidden">
+          <div id="form-mailto" class="hidden" role="status" style="margin-top:1rem; padding:0.875rem; background:var(--color-bg-alt); border-radius:0.5rem; font-size:0.875rem; color:var(--color-text-mid); line-height:1.6;">
             <i class="fa-solid fa-circle-info" style="color:var(--color-blue);"></i>
-            Le formulaire de contact nécessite une configuration backend (Formspree, Supabase ou autre). En attendant, vous pouvez me contacter directement par e-mail.
+            <span data-i18n="contact.form_mailto">Votre messagerie va s'ouvrir avec le message prérempli : il ne sera envoyé qu'après votre validation. Si rien ne s'ouvre, écrivez-moi directement à l'adresse indiquée sur cette page.</span>
           </div>
         </div>
 
@@ -217,7 +223,7 @@
 
 <script src="assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/supabase-client.js?v=20261231"></script>
 <script src="assets/js/utils.js"></script>
 <script src="assets/js/i18n.js"></script>
 
@@ -246,12 +252,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Form setup
-  const cfg2 = window.APP_CONFIG?.features;
-  if (!cfg2?.contactForm) {
-    document.getElementById('form-note-no-backend').classList.remove('hidden');
-  }
-
   document.getElementById('contact-form').addEventListener('submit', handleFormSubmit);
 });
 
@@ -277,6 +277,8 @@ async function handleFormSubmit(e) {
   const submitText = document.getElementById('submit-text');
   const submitIcon = document.getElementById('submit-icon');
 
+  ['form-success', 'form-error', 'form-mailto'].forEach(id => document.getElementById(id).classList.add('hidden'));
+
   submitBtn.disabled = true;
   submitIcon.className = 'fa-solid fa-spinner fa-spin';
   submitText.setAttribute('data-i18n', 'contact.form_sending');
@@ -293,19 +295,21 @@ async function handleFormSubmit(e) {
         body: JSON.stringify({ name, email, subject, message }),
       });
       if (!res.ok) throw new Error('Form submission failed');
+      document.getElementById('form-success').classList.remove('hidden');
+      document.getElementById('contact-form').reset();
     } else {
       // No backend – open mailto fallback
       const mailtoUrl = `mailto:${window.APP_CONFIG?.site?.email || ''}?subject=${encodeURIComponent(subject || 'Contact Portfolio')}&body=${encodeURIComponent(`Nom: ${name}\nEmail: ${email}\n\n${message}`)}`;
       window.location.href = mailtoUrl;
+      // Nothing has been sent yet: keep the form content and say so
+      document.getElementById('form-mailto').classList.remove('hidden');
     }
-
-    document.getElementById('form-success').classList.remove('hidden');
-    document.getElementById('contact-form').reset();
   } catch (err) {
     document.getElementById('form-error').classList.remove('hidden');
   } finally {
     submitBtn.disabled = false;
     submitIcon.className = 'fa-solid fa-paper-plane';
+    submitText.setAttribute('data-i18n', 'contact.form_send');
     submitText.textContent = i18n.t('contact.form_send');
   }
 }

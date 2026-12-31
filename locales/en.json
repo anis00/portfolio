@@ -188,6 +188,7 @@
     "form_sending": "Sending...",
     "form_success": "Message sent successfully!",
     "form_error": "An error occurred. Please try again.",
+    "form_mailto": "Your email app will open with the message filled in: it is only sent once you confirm it there. If nothing opens, please write to me directly at the address shown on this page.",
     "form_note": "Usual reply within 24-48 hours."
   },
   "footer": {
